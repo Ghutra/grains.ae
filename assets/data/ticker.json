@@ -1,20 +1,23 @@
 {
-  "messages": [
-    "🌾 <strong>Grains Hub:</strong> Your B2B Grain Procurement Platform in Dubai",
-
-    "📊 <strong>Market Pulse:</strong> Explore dated FOB quotations, CIF references and Dubai stock prices",
-
-    "🚢 <strong>FCL Booking:</strong> Rice, Grains, Pulses & Lentils — Direct Origin Sourcing",
-
-    "🤝 <strong>Trading Network:</strong> Connecting Buyers with Established Supply Partners",
-
-    "📦 <strong>Private Label:</strong> Custom Packing & Bulk Procurement Solutions",
-
-    "✨ <strong>Ask Alliya:</strong> Find Products, Compare Prices & Explore Suppliers",
-
-    "🌍 <strong>Ghutra Beyond Borders:</strong> Expanding International Sourcing & Distribution",
-
-    "👑 <strong>Grains Hub Trade Desk:</strong> Commercial Quotes, Availability & Shipment Planning"
+  "version": "3.0",
+  "refreshIntervalMs": 300000,
+  "scrollDurationSeconds": 65,
+  "maxMarketQuoteAgeDays": 14,
+  "maxStockPriceAgeDays": 7,
+  "maxMarketHighlights": 3,
+  "maxStockHighlights": 2,
+  "marketHighlights": [
+    { "origin": "India", "variety": "1121", "processing": "Steam" },
+    { "origin": "India", "variety": "1509", "processing": "White Sella" },
+    { "origin": "India", "variety": "PR-11", "processing": "Raw" }
   ],
-  "interval": 4000
+  "messages": [
+    "🌾 <strong>Grains Hub:</strong> B2B grain procurement in Dubai",
+    "📊 <strong>Market Pulse:</strong> Dated origin observations and commercial price references",
+    "🚢 <strong>FCL Booking:</strong> Rice, grains, pulses and lentils — origin sourcing on request",
+    "📦 <strong>Private Label:</strong> Custom packing and bulk procurement solutions",
+    "✨ <strong>Ask Alliya:</strong> Explore products, suppliers and price references",
+    "🌍 <strong>Ghutra Beyond Borders:</strong> International sourcing and distribution",
+    "👑 <strong>Grains Hub Trade Desk:</strong> Confirm prices, quantities and shipment terms"
+  ]
 }
