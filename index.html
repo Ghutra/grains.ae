@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -74,7 +76,7 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="Grains Hub – Dubai's Compliance‑First B2B Grain Supplier" />
-  <meta property="og:description" content="Direct B2B grain supply. Verified sourcing. Market Pulse insights. Built in Al Ras, trusted globally." />
+  <meta property="og:description" content="Direct B2B grain supply. Verified sourcing. Market Pulse insights. Built in Al Ras for international grain trade." />
   <meta property="og:image" content="https://grains.ae/assets/img/home-hero.jpg" />
   <meta property="og:url" content="https://grains.ae/" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -87,7 +89,7 @@
     "name": "Grains Hub",
     "url": "https://grains.ae",
     "logo": "https://grains.ae/grains-logo.png",
-    "description": "Dubai's compliance‑first B2B grain supplier. Direct wholesale, verified sourcing, and real‑time Market Pulse insights.",
+    "description": "Dubai's compliance‑first B2B grain supplier. Direct wholesale, verified sourcing, and dated Market Pulse observations.",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "M‑01, Al Ras",
@@ -119,6 +121,7 @@
        ============================================================ */
 
     body {
+      margin: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #fdfdf9;
       color: #1a1a2e;
@@ -313,146 +316,133 @@
       transform: translateX(4px);
     }
 
-    /* ---------- PULSE TEASER ---------- */
-    .pulse-teaser {
-      background: #1a1a2e;
-      color: #fff;
-      padding: 60px 20px;
-      text-align: center;
-      cursor: pointer;
-      transition: background 0.3s;
+    /* ---------- HOMEPAGE COMMERCIAL SECTIONS v8.6 ---------- */
+    .gh-home-section, .gh-home-section * { box-sizing: border-box; }
+    .gh-home-section { font-family: inherit; padding: 64px 20px; }
+    .gh-home-section [hidden] { display: none !important; }
+    .gh-home-wrap { width: 100%; max-width: 1160px; margin: 0 auto; min-width: 0; }
+    .gh-home-heading {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 22px; margin: 0 0 26px;
     }
-
-    .pulse-teaser:hover {
-      background: #222240;
+    .gh-home-heading > div { min-width: 0; }
+    .gh-home-heading h2 {
+      margin: 0 0 6px; font-size: clamp(25px, 3vw, 34px); line-height: 1.2;
+      font-weight: 800; letter-spacing: -.035em; color: inherit;
     }
-
-    .pulse-teaser h2 {
-      font-size: 28px;
-      color: #C1A875;
-      margin-bottom: 32px;
-      font-weight: 700;
+    .gh-home-heading p { margin: 0; font-size: 14px; line-height: 1.55; }
+    .gh-home-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      flex-shrink: 0; text-decoration: none; font-size: 14px; font-weight: 700;
+      line-height: 1.35; padding: 10px 16px; min-height: 42px; border-radius: 8px;
+      color: #1a1a2e; background: #d4b877; border: 1px solid #d4b877;
     }
-
-    .pulse-teaser .pulse-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      max-width: 900px;
-      margin: 0 auto;
+    .gh-home-link:hover { background: #e3c46a; color: #1a1a2e; }
+    .gh-home-section a:focus-visible, .gh-roadshow a:focus-visible, .gh-roadshow button:focus-visible {
+      outline: 3px solid #ceac5e; outline-offset: 3px;
     }
-
-    .pulse-teaser .pulse-item {
-      background: rgba(255, 255, 255, 0.05);
-      border-radius: 12px;
-      padding: 24px 20px;
-      transition: all 0.3s ease;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+    .gh-home-pulse { color: #fff; background: #1a1a2e; }
+    .gh-home-pulse .gh-home-heading h2 { color: #e1c688; }
+    .gh-home-pulse .gh-home-heading p { color: #dddae2; }
+    .gh-home-pulse-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch; gap: 14px;
     }
-
-    .pulse-teaser .pulse-item:hover {
-      background: rgba(255, 255, 255, 0.1);
-      transform: translateY(-4px);
+    .gh-home-pulse-card {
+      min-width: 0; min-height: 174px; padding: 20px;
+      border: 1px solid rgba(225,198,136,.25); border-radius: 12px;
+      background: rgba(255,255,255,.045); display: flex; flex-direction: column; gap: 8px;
+      color: #fff; text-decoration: none;
     }
-
-    .pulse-teaser .pulse-item h4 {
-      font-size: 1rem;
-      color: #C1A875;
-      margin-bottom: 8px;
+    .gh-home-pulse-card:hover { background: rgba(255,255,255,.075); }
+    .gh-home-pulse-card h3 { font-size: 15px; line-height: 1.4; font-weight: 700; margin: 0; color: #f1dfb3; overflow-wrap: anywhere; }
+    .gh-home-pulse-value { margin: 0; font-size: clamp(19px, 2vw, 25px); font-weight: 800; letter-spacing: -.035em; line-height: 1.35; color: #fff; }
+    .gh-home-pulse-value small { font-weight: 500; font-size: 12px; color: #d9d4df; white-space: nowrap; }
+    .gh-home-pulse-detail, .gh-home-pulse-date { font-size: 12px; color: #d9d4df; line-height: 1.45; margin: 0; overflow-wrap: anywhere; }
+    .gh-home-pulse-date { margin-top: auto; color: #dfc88d; }
+    .gh-home-note { margin: 15px 0 0; font-size: 12px; line-height: 1.6; color: #655b4a; }
+    .gh-home-pulse .gh-home-note { color: #d0cbd6; }
+    .gh-home-stock { background: #f8f5ec; color: #1a1a2e; }
+    .gh-home-stock .gh-home-heading h2 { color: #8b6933; }
+    .gh-home-stock .gh-home-heading p { color: #615a51; }
+    .gh-home-stock-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px; align-items: stretch;
     }
-
-    .pulse-teaser .pulse-item .price {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: #fff;
-      margin: 8px 0;
+    .gh-home-stock-card {
+      min-width: 0; width: 100%; border: 1px solid #e6dfd0; border-radius: 14px;
+      background: #fff; overflow: hidden; text-align: left;
+      box-shadow: 0 4px 14px rgba(36,29,15,.055); display: flex; flex-direction: column;
+      color: #1a1a2e; transition: box-shadow .2s ease, border-color .2s ease;
     }
-
-    .pulse-teaser .pulse-item .change {
-      font-size: 0.85rem;
-      opacity: 0.8;
+    .gh-home-stock-card:hover { box-shadow: 0 9px 24px rgba(36,29,15,.10); border-color: #c1a875; }
+    .gh-home-stock-media {
+      position: relative; width: 100%; aspect-ratio: 16/8; min-width: 0;
+      overflow: hidden; isolation: isolate; background: #efe9db;
+      border-bottom: 1px solid #e8e1d4;
     }
-
-    .pulse-teaser .pulse-item .change.up {
-      color: #2ecc71;
+    .gh-home-stock-media img {
+      position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+      display: block; object-fit: cover; object-position: center; margin: 0; opacity: 0;
+      border-radius: 0; transition: opacity .2s ease;
     }
-    .pulse-teaser .pulse-item .change.down {
-      color: #e74c3c;
+    .gh-home-stock-media img.is-loaded { opacity: 1; }
+    .gh-home-stock-media .gh-home-image-fallback {
+      position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+      gap: 5px; color: #866b37; background: linear-gradient(140deg, #f4efe4, #ece3d0);
+      font-size: 13px; padding: 14px;
     }
-    .pulse-teaser .pulse-item .change.stable {
-      color: #f39c12;
+    .gh-home-image-fallback i { font-size: 28px; opacity: .8; }
+    .gh-home-stock-body {
+      flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px;
+      padding: 17px 18px 19px; min-height: 222px;
     }
-
-    /* ---------- STOCK TEASER ---------- */
-    .stock-teaser {
-      background: #f8f5ec;
-      padding: 60px 20px;
-      text-align: center;
+    .gh-home-stock-origin {
+      font-size: 12px; line-height: 1.3; font-weight: 700; letter-spacing: .06em;
+      color: #8b6933; text-transform: uppercase; margin: 0; overflow-wrap: anywhere;
     }
-
-    .stock-teaser h2 {
-      font-size: 28px;
-      color: #a07c3b;
-      margin-bottom: 32px;
-      font-weight: 700;
+    .gh-home-stock-title {
+      font-size: 17px; font-weight: 750; line-height: 1.35; color: #1a1a2e; margin: 0;
+      overflow-wrap: anywhere; min-height: 2.7em;
     }
-
-    .stock-teaser .stock-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      max-width: 1000px;
-      margin: 0 auto;
+    .gh-home-stock-pack { font-size: 13px; line-height: 1.45; color: #655e55; min-height: 2.9em; margin: 0; overflow-wrap: anywhere; }
+    .gh-home-stock-price {
+      border-top: 1px solid #ece7dd; padding-top: 10px; margin-top: auto;
+      font-size: 21px; font-weight: 800; color: #1a1a2e; line-height: 1.3;
+      overflow-wrap: anywhere; letter-spacing: -.025em;
     }
-
-    .stock-teaser .stock-item {
-      background: #fff;
-      border-radius: 12px;
-      padding: 16px 18px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      transition: all 0.3s ease;
-      text-decoration: none;
-      color: inherit;
-      border: 1px solid #e8e4d8;
+    .gh-home-stock-price small { font-size: 13px; font-weight: 500; color: #615a51; letter-spacing: 0; }
+    .gh-home-stock-status { font-size: 12px; color: #655b4a; line-height: 1.45; margin: 0; }
+    .gh-home-stock-status.is-confirmed { color: #28624a; }
+    .gh-home-stock-inquire {
+      margin-top: 3px; border: 1px solid #dfd3ba; color: #755a2c;
+      text-decoration: none; border-radius: 7px; min-height: 40px; display: inline-flex;
+      align-items: center; justify-content: center; gap: 8px; font-size: 13px;
+      line-height: 1.35; font-weight: 700; padding: 7px 10px; text-align: center;
     }
-
-    .stock-teaser .stock-item:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    .gh-home-stock-inquire:hover { color: #1a1a2e; background: #f5efdf; }
+    .gh-home-skeleton { animation: ghHomeSkeleton 1.4s ease-in-out infinite alternate; }
+    .gh-home-skeleton-line { height: 13px; width: 70%; border-radius: 4px; background: currentColor; opacity: .12; margin: 4px 0; }
+    .gh-home-skeleton-line.is-long { width: 91%; }
+    .gh-home-skeleton-line.is-price { height: 21px; width: 48%; margin-top: auto; }
+    @keyframes ghHomeSkeleton { from { opacity: .65; } to { opacity: 1; } }
+    .gh-home-empty {
+      grid-column: 1 / -1; padding: 30px 20px; border: 1px dashed currentColor;
+      border-radius: 10px; text-align: center; line-height: 1.6; font-size: 15px; margin: 0;
     }
-
-    .stock-teaser .stock-item .stock-icon {
-      font-size: 2rem;
-      width: 50px;
-      text-align: center;
-      flex-shrink: 0;
+    @media (max-width: 900px) {
+      .gh-home-pulse-grid, .gh-home-stock-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
-    .stock-teaser .stock-item .stock-info {
-      flex: 1;
+    @media (max-width: 560px) {
+      .gh-home-section { padding: 42px 16px; }
+      .gh-home-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .gh-home-pulse-grid, .gh-home-stock-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .gh-home-stock-title, .gh-home-stock-pack { min-height: 0; }
+      .gh-home-stock-body { min-height: 200px; }
+      .gh-home-pulse-card { min-height: 146px; }
     }
-
-    .stock-teaser .stock-item .stock-info h4 {
-      font-size: 0.95rem;
-      color: #a07c3b;
-      margin-bottom: 2px;
-    }
-
-    .stock-teaser .stock-item .stock-info p {
-      font-size: 0.85rem;
-      color: #666;
-      margin: 0;
-    }
-
-    .stock-teaser .stock-item .stock-price {
-      font-weight: 700;
-      color: #1a1a2e;
-      font-size: 1rem;
-      flex-shrink: 0;
+    @media (prefers-reduced-motion: reduce) {
+      .gh-home-section *, .gh-roadshow * { animation: none !important; transition: none !important; }
     }
 
     /* ---------- CTA BANNER ---------- */
@@ -582,14 +572,6 @@
         padding: 12px 16px;
       }
 
-      .pulse-teaser .pulse-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .stock-teaser .stock-grid {
-        grid-template-columns: 1fr;
-      }
-
       .cta-banner h2 {
         font-size: 24px;
       }
@@ -612,24 +594,65 @@
       }
     }
 
-    /* Roadshow announcement — homepage-only, navy and champagne gold */
-    .gh-roadshow{position:relative;background:#1a1a2e;color:#fff;border-top:1px solid rgba(193,168,117,.45);border-bottom:1px solid rgba(193,168,117,.45);font-family:inherit}
-    .gh-roadshow[hidden]{display:none!important}
-    .gh-roadshow *{box-sizing:border-box}
-    .gh-roadshow__inner{max-width:1200px;margin:auto;padding:22px 58px 24px 22px}
-    .gh-roadshow__eyebrow{color:#d5b66d;font-size:12px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;margin:0 0 9px}
-    .gh-roadshow h2{font-size:clamp(21px,2.4vw,29px);font-weight:800;line-height:1.25;color:#fff;margin:0 0 9px}
-    .gh-roadshow__intro{font-size:15px;line-height:1.65;color:#e4e0d8;max-width:1000px;margin:0 0 15px}
-    .gh-roadshow__label{font-size:11px;letter-spacing:.1em;color:#d5b66d;font-weight:800;margin:0 0 9px}
-    .gh-roadshow__products{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 13px}
-    .gh-roadshow__products li{padding:6px 10px;border:1px solid #625a4c;border-radius:7px;font-size:13px;color:#fff;background:rgba(255,255,255,.035)}
-    .gh-roadshow__footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-    .gh-roadshow__button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;background:#c1a875;color:#1a1a2e!important;text-decoration:none!important;font-weight:800;font-size:14px}
-    .gh-roadshow__button:hover,.gh-roadshow__button:focus-visible{background:#e3c46a}
-    .gh-roadshow__small{color:#d5b66d;font-size:13px}
-    .gh-roadshow__close{position:absolute;top:12px;right:max(16px,calc((100vw - 1200px)/2 + 16px));width:36px;height:36px;border:1px solid #625a4c;border-radius:50%;background:transparent;color:#fff;font-size:23px;line-height:1;cursor:pointer}
-    .gh-roadshow__close:hover,.gh-roadshow__close:focus-visible{background:rgba(255,255,255,.13)}
-    @media(max-width:600px){.gh-roadshow__inner{padding:19px 48px 20px 16px}.gh-roadshow__intro{font-size:14px}.gh-roadshow__products li{font-size:12px}.gh-roadshow__small{font-size:12px}}
+    /* ---------- GHUTRA BEYOND BORDERS — POST-ROADSHOW ---------- */
+    .gh-roadshow {
+      position: relative; isolation: isolate; background: #1a1a2e; color: #fff;
+      border-top: 1px solid rgba(193,168,117,.45);
+      border-bottom: 1px solid rgba(193,168,117,.45);
+      font-family: inherit;
+    }
+    .gh-roadshow[hidden] { display: none !important; }
+    .gh-roadshow * { box-sizing: border-box; }
+    .gh-roadshow__inner {
+      max-width: 1200px; margin: 0 auto; padding: 27px 58px 28px 22px;
+      display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      align-items: center; gap: 30px;
+    }
+    .gh-roadshow__copy, .gh-roadshow__focus { min-width: 0; }
+    .gh-roadshow__eyebrow {
+      color: #dfc282; font-size: 11px; letter-spacing: .13em; line-height: 1.5;
+      font-weight: 800; text-transform: uppercase; margin: 0 0 9px;
+    }
+    .gh-roadshow h2 {
+      font-size: clamp(22px, 2.55vw, 34px); letter-spacing: -.035em; font-weight: 800;
+      line-height: 1.17; color: #fff; margin: 0 0 10px;
+    }
+    .gh-roadshow__intro { font-size: 14px; line-height: 1.65; color: #e4e0e7; margin: 0 0 15px; max-width: 690px; }
+    .gh-roadshow__focus { border-left: 1px solid #625a4c; padding-left: 24px; }
+    .gh-roadshow__label { font-size: 11px; letter-spacing: .09em; color: #e0c68c; font-weight: 800; margin: 0 0 9px; text-transform: uppercase; }
+    .gh-roadshow__route { font-weight: 700; color: #fff; font-size: 16px; line-height: 1.4; margin: 0 0 6px; letter-spacing: -.015em; }
+    .gh-roadshow__small { font-size: 12px; line-height: 1.5; color: #d5b66d; margin: 0; }
+    .gh-roadshow__products {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 12px; list-style: none; padding: 0; margin: 14px 0 10px;
+    }
+    .gh-roadshow__products li {
+      position: relative; padding: 0 0 0 11px; font-size: 13px; line-height: 1.45;
+      color: #eeeaf1; overflow-wrap: anywhere;
+    }
+    .gh-roadshow__products li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: #d5b66d; position: absolute; top: 7px; left: 0; }
+    .gh-roadshow__footer { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .gh-roadshow__button {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px;
+      border-radius: 8px; background: #d4b877; color: #1a1a2e!important;
+      text-decoration: none!important; font-weight: 800; font-size: 14px;
+    }
+    .gh-roadshow__button:hover { background: #e3c46a; }
+    .gh-roadshow__close {
+      position: absolute; top: 12px; right: max(13px, calc((100vw - 1200px)/2 + 10px));
+      width: 36px; height: 36px; border: 1px solid #625a4c; border-radius: 50%;
+      background: transparent; color: #fff; font-size: 23px; line-height: 1; cursor: pointer;
+      display: grid; place-items: center; padding: 0; z-index: 1;
+    }
+    .gh-roadshow__close:hover { background: rgba(255,255,255,.13); }
+    @media (max-width: 760px) {
+      .gh-roadshow__inner { grid-template-columns: minmax(0,1fr); padding: 23px 50px 23px 18px; gap: 18px; }
+      .gh-roadshow__focus { border-left: 0; border-top: 1px solid #625a4c; padding: 15px 0 0; }
+      .gh-roadshow__products { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 350px) {
+      .gh-roadshow__products { grid-template-columns: minmax(0,1fr); }
+    }
   </style>
 </head>
 <body>
@@ -653,20 +676,28 @@
      Container will be auto-created if not present
   ============================================================ -->
 
-  <!-- Poland–Hungary Roadshow announcement; dismissible for this browser session -->
-  <aside class="gh-roadshow" id="gh-roadshow" aria-label="Poland and Hungary roadshow announcement">
-    <button class="gh-roadshow__close" type="button" id="gh-roadshow-close" aria-label="Dismiss roadshow announcement">&times;</button>
+  <!-- Post-roadshow update — completed mission, ongoing commercial follow-up -->
+  <aside class="gh-roadshow" id="gh-roadshow" aria-label="Ghutra Beyond Borders sourcing update">
+    <button class="gh-roadshow__close" type="button" id="gh-roadshow-close" aria-label="Dismiss sourcing update">&times;</button>
     <div class="gh-roadshow__inner">
-      <p class="gh-roadshow__eyebrow">Dubai Chambers Roadshow · International Trade · November 2026</p>
-      <h2>Connecting European Producers with UAE Wholesale Markets</h2>
-      <p class="gh-roadshow__intro">Ghutra Goods Wholesaler LLC is participating in the Poland–Hungary Roadshow, 23–27 November 2026, exploring sourcing, private-label and long-term wholesale distribution partnerships with manufacturers and exporters.</p>
-      <p class="gh-roadshow__label">FOCUS PRODUCTS · SOURCING INTERESTS</p>
-      <ul class="gh-roadshow__products">
-        <li>🌻 Edible oils</li><li>🌾 Grains &amp; cereals</li><li>🍝 Pasta &amp; semolina</li><li>🍎 Fruit products</li><li>🫙 Preserved foods</li><li>🍯 Honey &amp; specialty foods</li>
-      </ul>
-      <div class="gh-roadshow__footer">
-        <a class="gh-roadshow__button" href="https://wa.me/971585521976?text=Hello%20Grains%20Hub%2C%20I%20would%20like%20to%20discuss%20a%20UAE%20wholesale%20sourcing%20or%20distribution%20partnership.%20Company%3A%20%3B%20Country%3A%20%3B%20Products%3A%20%3B%20Packaging%3A%20%3B%20MOQ%3A%20%3B%20Export%20terms%3A%20." target="_blank" rel="noopener noreferrer">Discuss a Partnership <span aria-hidden="true">↗</span></a>
-        <span class="gh-roadshow__small">Warsaw · Budapest · Products under exploration, not confirmed stock</span>
+      <div class="gh-roadshow__copy">
+        <p class="gh-roadshow__eyebrow">Ghutra Beyond Borders · International sourcing &amp; UAE distribution</p>
+        <h2>From international introductions to commercial opportunities.</h2>
+        <p class="gh-roadshow__intro">Following the Dubai International Chamber New Horizons Roadshow in Poland and Hungary, Ghutra Goods Wholesaler LLC is evaluating manufacturers, product samples and demand-led trial shipments for the UAE wholesale market.</p>
+        <div class="gh-roadshow__footer">
+          <a class="gh-roadshow__button" href="https://wa.me/971585521976?text=Hello%20Grains%20Hub%2C%20I%20would%20like%20to%20discuss%20a%20UAE%20wholesale%20sourcing%20or%20distribution%20partnership.%20Company%3A%20%3B%20Country%3A%20%3B%20Products%3A%20%3B%20Packaging%3A%20%3B%20MOQ%3A%20%3B%20Export%20terms%3A%20." target="_blank" rel="noopener noreferrer">Discuss a partnership <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="gh-roadshow__focus">
+        <p class="gh-roadshow__label">Market development</p>
+        <p class="gh-roadshow__route">Dubai · Warsaw · Budapest · Istanbul</p>
+        <p class="gh-roadshow__small">Poland–Hungary roadshow · 23–27 November 2026<br>Additional sourcing meetings in Türkiye · December 2026</p>
+        <ul class="gh-roadshow__products">
+          <li>Rice, grains &amp; pulses</li><li>Pasta &amp; semolina</li>
+          <li>Preserves &amp; pickles</li><li>Specialty edible oils</li>
+          <li>Fruit products</li><li>Selected food products</li>
+        </ul>
+        <p class="gh-roadshow__small">Sourcing interests; products and terms subject to confirmation.</p>
       </div>
     </div>
   </aside>
@@ -687,7 +718,7 @@
       <a href="/pulse/index.html" class="btn-secondary">
         <i class="fas fa-chart-line"></i> View Market Pulse
       </a>
-      <a href="https://wa.me/971585521976" class="btn-secondary" target="_blank">
+      <a href="https://wa.me/971585521976" class="btn-secondary" target="_blank" rel="noopener noreferrer">
         <i class="fab fa-whatsapp"></i> WhatsApp Us
       </a>
     </div>
@@ -708,10 +739,10 @@
   ============================================================ -->
   <section class="cards-home">
     <div class="card-home">
-      <img src="/assets/img/cards/shop.jpg" alt="Marketplace">
+      <img src="/assets/img/cards/shop.jpg" alt="Grains Hub wholesale catalogue">
       <div class="content">
         <h3>🛒 The Grains Shop</h3>
-        <p>10+ verified listings. Real-time stock. B2B pricing.</p>
+        <p>B2B grain catalogue, origin sourcing and commercial quote requests.</p>
         <a href="/shop" class="btn-card-home"><i class="fas fa-shopping-bag"></i> Explore More</a>
       </div>
     </div>
@@ -720,8 +751,8 @@
       <img src="/assets/img/cards/fcl.jpg" alt="FCL Booking">
       <div class="content">
         <h3>🚢 FCL Booking</h3>
-        <p>20ft from India, Pakistan, Thailand. Prompt shipment.</p>
-        <a href="https://grains.ae/fcl/" class="btn-card-home" target="_blank">
+        <p>Container sourcing from India, Pakistan and Thailand. Shipment subject to confirmation.</p>
+        <a href="https://grains.ae/fcl/" class="btn-card-home" target="_blank" rel="noopener noreferrer">
           <i class="fas fa-shipping-fast"></i> Book Now
         </a>
       </div>
@@ -737,44 +768,45 @@
     </div>
   </section>
 
-  <!-- ============================================================
-     MARKET PULSE TEASER
-  ============================================================ -->
-  <a href="/pulse/index.html" style="text-decoration:none; color:inherit;">
-    <section class="pulse-teaser">
-      <h2>📊 Market Pulse</h2>
-      <div class="pulse-grid">
-        <div class="pulse-item">
-          <h4>1121 Sella Basmati</h4>
-          <p class="price">AED 188</p>
-          <p class="change up">↑ 2.5% today</p>
+  <!-- MARKET PULSE — actual dated observations from GrainsHubData -->
+  <section class="gh-home-section gh-home-pulse" aria-labelledby="gh-home-pulse-title">
+    <div class="gh-home-wrap">
+      <div class="gh-home-heading">
+        <div>
+          <h2 id="gh-home-pulse-title">Market Pulse</h2>
+          <p>Origin market observations for wholesale procurement.</p>
         </div>
-        <div class="pulse-item">
-          <h4>Irri 6 5% Broken</h4>
-          <p class="price">AED 82</p>
-          <p class="change stable">■ Stable</p>
-        </div>
-        <div class="pulse-item">
-          <h4>FCL India → Jebel Ali</h4>
-          <p class="price">USD 1252</p>
-          <p class="change up">↑ Booking Open</p>
-        </div>
-        <div class="pulse-item">
-          <h4>Sona Massori</h4>
-          <p class="price">AED 56</p>
-          <p class="change stable">■ In Stock</p>
-        </div>
+        <a href="/pulse/" class="gh-home-link">Explore Market Pulse <span aria-hidden="true">→</span></a>
       </div>
-    </section>
-  </a>
+      <div class="gh-home-pulse-grid" id="gh-home-pulse-grid" aria-busy="true">
+        <div class="gh-home-pulse-card gh-home-skeleton" aria-hidden="true"><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-price"></div><div class="gh-home-skeleton-line"></div></div>
+        <div class="gh-home-pulse-card gh-home-skeleton" aria-hidden="true"><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-price"></div><div class="gh-home-skeleton-line"></div></div>
+        <div class="gh-home-pulse-card gh-home-skeleton" aria-hidden="true"><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-price"></div><div class="gh-home-skeleton-line"></div></div>
+        <div class="gh-home-pulse-card gh-home-skeleton" aria-hidden="true"><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-price"></div><div class="gh-home-skeleton-line"></div></div>
+      </div>
+      <p class="gh-home-note" id="gh-home-pulse-note" aria-live="polite">Fetching dated supplier observations. FOB excludes freight to Dubai; all prices are indicative.</p>
+    </div>
+  </section>
 
-  <!-- ============================================================
-     LIVE STOCK HIGHLIGHTS
-  ============================================================ -->
-  <section class="stock-teaser">
-    <h2>📦 Live Stock Highlights</h2>
-    <div class="stock-grid" id="stock-grid">
-      <p style="text-align:center; color:#a07c3b; grid-column:1/-1;">Loading fresh stock...</p>
+  <!-- DUBAI STOCK — one loader, responsive product cards -->
+  <section class="gh-home-section gh-home-stock" aria-labelledby="gh-home-stock-title">
+    <div class="gh-home-wrap">
+      <div class="gh-home-heading">
+        <div>
+          <h2 id="gh-home-stock-title">Dubai stock highlights</h2>
+          <p>Selected wholesale grain listings. Confirm quantities and commercial terms with the Trade Desk.</p>
+        </div>
+        <a href="/shop/" class="gh-home-link">Browse full catalogue <span aria-hidden="true">→</span></a>
+      </div>
+      <div id="gh-home-stock-grid" class="gh-home-stock-grid" aria-busy="true">
+        <div class="gh-home-stock-card gh-home-skeleton" aria-hidden="true"><div class="gh-home-stock-media"></div><div class="gh-home-stock-body"><div class="gh-home-skeleton-line"></div><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-price"></div><div class="gh-home-skeleton-line is-long"></div></div></div>
+        <div class="gh-home-stock-card gh-home-skeleton" aria-hidden="true"><div class="gh-home-stock-media"></div><div class="gh-home-stock-body"><div class="gh-home-skeleton-line"></div><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-price"></div><div class="gh-home-skeleton-line is-long"></div></div></div>
+        <div class="gh-home-stock-card gh-home-skeleton" aria-hidden="true"><div class="gh-home-stock-media"></div><div class="gh-home-stock-body"><div class="gh-home-skeleton-line"></div><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-price"></div><div class="gh-home-skeleton-line is-long"></div></div></div>
+        <div class="gh-home-stock-card gh-home-skeleton" aria-hidden="true"><div class="gh-home-stock-media"></div><div class="gh-home-stock-body"><div class="gh-home-skeleton-line"></div><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-price"></div><div class="gh-home-skeleton-line is-long"></div></div></div>
+        <div class="gh-home-stock-card gh-home-skeleton" aria-hidden="true"><div class="gh-home-stock-media"></div><div class="gh-home-stock-body"><div class="gh-home-skeleton-line"></div><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-price"></div><div class="gh-home-skeleton-line is-long"></div></div></div>
+        <div class="gh-home-stock-card gh-home-skeleton" aria-hidden="true"><div class="gh-home-stock-media"></div><div class="gh-home-stock-body"><div class="gh-home-skeleton-line"></div><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-long"></div><div class="gh-home-skeleton-line is-price"></div><div class="gh-home-skeleton-line is-long"></div></div></div>
+      </div>
+      <p class="gh-home-note" id="gh-home-stock-note" aria-live="polite">Checking commercial stock records…</p>
     </div>
   </section>
 
@@ -783,7 +815,7 @@
   ============================================================ -->
   <section class="cta-banner">
     <h2>Ready to Trade with Confidence?</h2>
-    <p>Join Dubai's most trusted B2B grain network. Compliance-first. Al Ras powered.</p>
+    <p>Connect with our Dubai-based wholesale Trade Desk. Compliance-first. Al Ras powered.</p>
     <a href="/shop" class="btn-cta-home"><i class="fas fa-arrow-right"></i> Explore Market</a>
   </section>
 
@@ -819,58 +851,324 @@
   <!-- Firebase -->
   <script type="module" src="/assets/js/firebase-init.js"></script>
 
-  <!-- Stock Data -->
-  <script src="/assets/js/stock.js"></script>
+  <!-- Single canonical data source; do not load the old homepage stock.js -->
+  <script src="/assets/js/grainsData.js?v=4.2"></script>
 
-  <!-- Universal Ticker -->
-  <script src="/assets/js/ticker.js"></script>
+  <!-- Universal Smart Ticker -->
+  <script src="/assets/js/ticker.js?v=3.0"></script>
 
-  <!-- Alliya v9.2.4 -->
-  <script src="/assets/js/alliya.js?v=9.2.4"></script>
+  <!-- Alliya Scoped Gold -->
+  <script src="/assets/js/alliya.js?v=9.2.5"></script>
 
   <!-- Include Handler (must be last) -->
   <script src="/assets/js/include.js"></script>
 
-  <!-- Stock Highlights Loader -->
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Load stock highlights from stock.json
-      async function loadStockHighlights() {
-        const container = document.getElementById('stock-grid');
-        if (!container) return;
+  /* Homepage commercial sections — canonical engine, no raw-stock parallel loader. */
+  (function () {
+    'use strict';
 
-        try {
-          const res = await fetch('/assets/data/stock.json?t=' + Date.now());
-          if (!res.ok) throw new Error('Failed to load stock data');
-          const data = await res.json();
+    const stockGrid = document.getElementById('gh-home-stock-grid');
+    const pulseGrid = document.getElementById('gh-home-pulse-grid');
+    const stockNote = document.getElementById('gh-home-stock-note');
+    const pulseNote = document.getElementById('gh-home-pulse-note');
+    if (!stockGrid || !pulseGrid || !stockNote || !pulseNote) return;
 
-          // Take first 4 items
-          const highlights = data.slice(0, 4);
+    const REFRESH_MS = 300000;
+    const WHATSAPP_NUMBER = '971585521976';
+    const preferredQuotes = [
+      { origin: 'India', variety: '1121', processing: 'Steam' },
+      { origin: 'India', variety: '1509', processing: 'White Sella' },
+      { origin: 'India', variety: '1718', processing: 'Golden Sella' },
+      { origin: 'India', variety: 'PR-11', processing: 'Raw' }
+    ];
+    let running = false;
+    let timer = null;
+    let pulseSignature = null;
+    let stockSignature = null;
 
-          if (highlights.length === 0) {
-            container.innerHTML = '<p style="color:#a07c3b;grid-column:1/-1;">No stock available</p>';
-            return;
-          }
+    const text = value => String(value ?? '').trim();
+    const key = value => text(value).toLowerCase();
+    const positive = value => typeof value === 'number' && Number.isFinite(value) && value > 0;
+    const amount = value => value.toLocaleString('en-US', { maximumFractionDigits: 2 });
+    const element = (tag, className, value) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (value !== undefined) node.textContent = value;
+      return node;
+    };
 
-          container.innerHTML = highlights.map(item => `
-            <div class="stock-item">
-              <div class="stock-icon">🌾</div>
-              <div class="stock-info">
-                <h4>${item.name}</h4>
-                <p>${item.origin} • ${item.size}</p>
-              </div>
-              <div class="stock-price">${item.price}</div>
-            </div>
-          `).join('');
+    function dateKey(value) {
+      const day = text(value).slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+      const parsed = new Date(day + 'T00:00:00Z');
+      return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === day ? day : null;
+    }
 
-        } catch (err) {
-          console.warn('Stock highlights error:', err);
-          container.innerHTML = '<p style="color:#a07c3b;grid-column:1/-1;">Unable to load stock</p>';
+    function dateLabel(value) {
+      const day = dateKey(value);
+      if (!day) return 'Date unconfirmed';
+      return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(day + 'T00:00:00Z'));
+    }
+
+    function dubaiToday() {
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(new Date());
+      const get = type => parts.find(part => part.type === type).value;
+      return get('year') + '-' + get('month') + '-' + get('day');
+    }
+
+    function fresh(value, maxDays) {
+      const day = dateKey(value);
+      if (!day) return false;
+      const age = (Date.parse(dubaiToday()) - Date.parse(day)) / 86400000;
+      return age >= 0 && age <= maxDays;
+    }
+
+    function setGrid(grid, children) {
+      grid.replaceChildren(...children);
+      grid.setAttribute('aria-busy', 'false');
+    }
+
+    function empty(message) {
+      return element('p', 'gh-home-empty', message);
+    }
+
+    // Only catalogue image URLs, with the same relative path rule as Shop.
+    // A broken URL leaves a neutral fallback; it cannot widen a card.
+    function imageUrl(value) {
+      const path = text(value);
+      if (!path) return null;
+      try {
+        let url;
+        if (/^https?:\/\//i.test(path) || path.startsWith('//') || path.startsWith('/')) {
+          url = new URL(path, window.location.origin);
+        } else {
+          url = new URL('/assets/img/' + path.replace(/^\.\/+/, '').replace(/^assets\/img\//i, ''), window.location.origin);
         }
+        return url.origin === window.location.origin && /^https?:$/.test(url.protocol) && url.pathname.startsWith('/assets/img/') ? url.href : null;
+      } catch (_) { return null; }
+    }
+
+    function stockImage(product) {
+      const media = element('div', 'gh-home-stock-media');
+      const fallback = element('div', 'gh-home-image-fallback');
+      const icon = element('i', 'fas fa-wheat-awn');
+      icon.setAttribute('aria-hidden', 'true');
+      fallback.append(icon, element('span', '', 'Catalogue image unavailable'));
+      media.append(fallback);
+      const url = imageUrl(product.image);
+      if (url) {
+        const img = element('img');
+        img.alt = 'Illustrative catalogue image for ' + product.name;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = 640;
+        img.height = 320;
+        img.addEventListener('load', () => {
+          if (img.naturalWidth > 0) {
+            img.classList.add('is-loaded');
+            fallback.hidden = true;
+          }
+        }, { once: true });
+        img.addEventListener('error', () => img.remove(), { once: true });
+        media.append(img);
+        img.src = url;
+      }
+      return media;
+    }
+
+    function commercialFlags(product) {
+      const raw = product.raw || {};
+      const confirmedPrice = product.priceStatus === 'CONFIRMED' && raw.priceStatus === 'CONFIRMED' && fresh(product.priceAsOf, 7);
+      const confirmedStock = confirmedPrice && raw.availabilityStatus === 'CONFIRMED' && product.availability === 'IN_STOCK' &&
+        (positive(product.stockMT) || positive(product.stockBags));
+      return { confirmedPrice, confirmedStock };
+    }
+
+    function priceNode(product) {
+      const node = element('div', 'gh-home-stock-price');
+      if (!positive(product.price) || product.currency !== 'AED') {
+        node.textContent = 'Price on request';
+        return node;
       }
 
-      loadStockHighlights();
-    });
+      let unit = '';
+      if (product.priceUnit === 'PACKAGE' && positive(product.packageKg)) unit = product.packageKg + ' kg pack';
+      else if (product.priceUnit === 'KG') unit = 'kg';
+      else if (product.priceUnit === 'MT') unit = 'MT';
+
+      if (!unit) {
+        node.textContent = 'Price on request';
+        return node;
+      }
+
+      node.append(document.createTextNode('AED ' + amount(product.price) + ' '), element('small', '', '/ ' + unit));
+      return node;
+    }
+
+    function stockCard(product) {
+      const flags = commercialFlags(product);
+      const card = element('article', 'gh-home-stock-card');
+      const body = element('div', 'gh-home-stock-body');
+      const origin = text(product.originCountry || product.origin) || 'Origin on request';
+      body.append(
+        element('p', 'gh-home-stock-origin', origin),
+        element('h3', 'gh-home-stock-title', product.name),
+        element('p', 'gh-home-stock-pack', product.packaging || 'Packing details on request'),
+        priceNode(product)
+      );
+
+      // Never advertise a stale quantity as available.
+      const availability = flags.confirmedStock
+        ? 'Stock listed · reconfirm before ordering'
+        : 'Availability on request';
+
+      const priceText = flags.confirmedPrice ? 'Price listed ' + dateLabel(product.priceAsOf) :
+        product.conflictingPrice ? 'Multiple listed prices; confirm current quote' :
+        positive(product.price) ? 'Last-listed reference' + (dateKey(product.priceAsOf) ? ' · ' + dateLabel(product.priceAsOf) : ' · price date unconfirmed') :
+        'Request current commercial price';
+
+      body.append(element('p', 'gh-home-stock-status' + (flags.confirmedStock ? ' is-confirmed' : ''), priceText + ' · ' + availability));
+
+      const inquiry = element('a', 'gh-home-stock-inquire');
+      inquiry.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(
+        'Hello Grains Hub, please confirm the current wholesale price, availability and delivery terms for ' +
+        product.name + ' | Origin: ' + origin + ' | Packing: ' + (product.packaging || 'please confirm') + '. Required quantity: '
+      );
+      inquiry.target = '_blank';
+      inquiry.rel = 'noopener noreferrer';
+      inquiry.setAttribute('aria-label', 'Request quotation for ' + product.name + ', ' + origin);
+      inquiry.append(element('i', 'fab fa-whatsapp'), document.createTextNode('Request quote'));
+      inquiry.firstChild.setAttribute('aria-hidden', 'true');
+
+      body.append(inquiry);
+      card.append(stockImage(product), body);
+      return card;
+    }
+
+    function renderStock(products) {
+      const available = products.filter(p =>
+        p && p.name && p.priceBasis === 'DUBAI_STOCK' && p.currency === 'AED' && p.availability !== 'OUT_OF_STOCK'
+      );
+      // Prefer confirmed stock, then dated references; do not pick the cheapest
+      // duplicate or pretend two identical wholesale references are different.
+      available.sort((a, b) =>
+        Number(commercialFlags(b).confirmedStock) - Number(commercialFlags(a).confirmedStock) ||
+        Number(commercialFlags(b).confirmedPrice) - Number(commercialFlags(a).confirmedPrice) ||
+        text(dateKey(b.priceAsOf)).localeCompare(text(dateKey(a.priceAsOf)))
+      );
+      const encountered = new Set();
+      const selected = available.filter(p => {
+        const identity = [p.originCountry || p.origin, p.name, p.packaging, p.packageKg].map(key).join('|');
+        if (encountered.has(identity)) return false;
+        encountered.add(identity);
+        return true;
+      }).slice(0, 6).map(p => {
+        const sameIdentity = candidate => [candidate.originCountry || candidate.origin, candidate.name, candidate.packaging, candidate.packageKg].map(key).join('|') ===
+          [p.originCountry || p.origin, p.name, p.packaging, p.packageKg].map(key).join('|');
+        const flags = commercialFlags(p);
+        const ambiguous = available.some(candidate => candidate !== p && sameIdentity(candidate) &&
+          commercialFlags(candidate).confirmedPrice === flags.confirmedPrice &&
+          dateKey(candidate.priceAsOf) === dateKey(p.priceAsOf) &&
+          (candidate.price !== p.price || candidate.priceUnit !== p.priceUnit));
+        return ambiguous ? { ...p, price: null, priceStatus: 'RECONFIRM', conflictingPrice: true } : p;
+      });
+
+      const signature = JSON.stringify(selected.map(p => [p.id,p.name,p.origin,p.packaging,p.image,p.price,p.priceUnit,p.packageKg,p.priceAsOf,p.conflictingPrice,commercialFlags(p)]));
+      if (signature !== stockSignature) {
+        stockSignature = signature;
+        setGrid(stockGrid, selected.length ? selected.map(stockCard) : [empty('No Dubai stock highlights are currently published. Please browse the catalogue or request a quote.')]);
+      }
+      stockGrid.setAttribute('aria-busy', 'false');
+      stockNote.textContent = !selected.length ? 'Please contact the Trade Desk for current availability.' : selected.some(p => commercialFlags(p).confirmedStock)
+        ? 'Highlighted listings may include historical references. All commercial terms and quantities are subject to confirmation.'
+        : 'Prices shown are last-listed commercial references, not live offers. Please confirm current prices and quantities with the Trade Desk.';
+    }
+
+    function quoteCard(q) {
+      const card = element('a', 'gh-home-pulse-card');
+      card.href = '/pulse/';
+      const processing = q.processing === 'White Sella' ? 'Creamy Sella' : q.processing;
+      const value = element('p', 'gh-home-pulse-value');
+      value.append(document.createTextNode('USD ' + amount(q.priceUSDPerMT) + ' '), element('small', '', '/ MT'));
+      card.append(
+        element('h3', '', q.origin + ' ' + q.variety + ' ' + processing),
+        value,
+        element('p', 'gh-home-pulse-detail', 'FOB ' + q.port + ' · ' + dateLabel(q.quoteDate)),
+        element('p', 'gh-home-pulse-date',
+          (q.crop ? 'Crop ' + q.crop : 'Crop not specified') + ' · ' + (q.packing || 'Packing TBC'))
+      );
+      return card;
+    }
+
+    function renderPulse(quotes) {
+      let eligible = quotes.filter(q =>
+        q && q.origin && q.variety && q.processing && q.port && q.basis === 'FOB_ORIGIN' &&
+        q.currency === 'USD' && q.unit === 'MT' && q.sourceType === 'supplier_quote' &&
+        positive(q.priceUSDPerMT) && dateKey(q.quoteDate) && dateKey(q.quoteDate) <= dubaiToday()
+      ).sort((a,b) => dateKey(b.quoteDate).localeCompare(dateKey(a.quoteDate)));
+      // Show only observations on the latest observation date.
+      const newest = eligible.length ? dateKey(eligible[0].quoteDate) : null;
+      eligible = eligible.filter(q => dateKey(q.quoteDate) === newest);
+      const selected = [];
+      const seen = new Set();
+      function add(q) {
+        if (!q || selected.length >= 4) return;
+        const identity = [q.origin,q.variety,q.processing,q.port,q.crop,q.packing].map(key).join('|');
+        if (seen.has(identity)) return;
+        seen.add(identity);
+        selected.push(q);
+      }
+      preferredQuotes.forEach(p => add(eligible.find(q => key(q.origin) === key(p.origin) && key(q.variety) === key(p.variety) && key(q.processing) === key(p.processing))));
+      eligible.forEach(add);
+
+      const signature = JSON.stringify(selected);
+      if (signature !== pulseSignature) {
+        pulseSignature = signature;
+        setGrid(pulseGrid, selected.length ? selected.map(quoteCard) : [empty('Dated FOB observations are not currently available. Visit Market Pulse for the available commercial references.')]);
+      }
+      pulseGrid.setAttribute('aria-busy', 'false');
+      pulseNote.textContent = selected.length
+        ? 'Supplier observations dated ' + dateLabel(newest) + '. Indicative FOB only; Dubai freight, packing and availability must be confirmed. Not selling prices or daily market movements.'
+        : 'Price confirmation is required before ordering. No estimate is generated when quote information is unavailable.';
+    }
+
+    function withDeadline(promise, delay) {
+      let timeout;
+      return Promise.race([promise, new Promise((_, reject) => {
+        timeout = setTimeout(() => reject(new Error('Homepage data timeout')), delay);
+      })]).finally(() => clearTimeout(timeout));
+    }
+
+    async function refresh() {
+      if (running) return;
+      running = true;
+      try {
+        const data = window.GrainsHubData;
+        const version = text(data && data.version).split('.').map(Number);
+        if (!data || typeof data.ready !== 'function' || !(version[0] > 4 || version[0] === 4 && version[1] >= 2)) {
+          throw new Error('GrainsHubData v4.2 or later is required');
+        }
+        const result = await withDeadline(data.ready(), 15000);
+        renderStock(Array.isArray(result.products) ? result.products : []);
+        renderPulse(Array.isArray(result.quotes) ? result.quotes : []);
+      } catch (error) {
+        console.warn('[Grains Hub homepage]', error);
+        stockSignature = null;
+        pulseSignature = null;
+        setGrid(stockGrid, [empty('Stock references are temporarily unavailable. Browse the shop or contact the Trade Desk for a current quotation.')]);
+        setGrid(pulseGrid, [empty('Market observations are temporarily unavailable. Visit Market Pulse for more information.')]);
+        stockNote.textContent = 'No price or stock quantity has been assumed.';
+        pulseNote.textContent = 'No price estimate is generated when data is unavailable.';
+      } finally {
+        running = false;
+        clearTimeout(timer);
+        timer = setTimeout(refresh, REFRESH_MS);
+      }
+    }
+
+    refresh();
+  })();
   </script>
 
   <script>
@@ -878,10 +1176,10 @@
       var banner = document.getElementById('gh-roadshow');
       var close = document.getElementById('gh-roadshow-close');
       if (!banner || !close) return;
-      try { if (sessionStorage.getItem('gh-roadshow-dismissed-2026') === '1') banner.hidden = true; } catch (e) {}
+      try { if (sessionStorage.getItem('gh-beyond-borders-dismissed-dec2026') === '1') banner.hidden = true; } catch (e) {}
       close.addEventListener('click', function () {
         banner.hidden = true;
-        try { sessionStorage.setItem('gh-roadshow-dismissed-2026', '1'); } catch (e) {}
+        try { sessionStorage.setItem('gh-beyond-borders-dismissed-dec2026', '1'); } catch (e) {}
       });
     })();
   </script>
