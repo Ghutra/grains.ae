@@ -1,5 +1,5 @@
 /* ============================================================
-   ALLIYA v9.2.4 - Scoped Gold Procurement Edition
+   ALLIYA v9.2.5 - Scoped Gold Procurement Edition
    Preserves the complete Gold Scope UI/animation
    Canonical market-price layer + deterministic procurement matching
    No silent commercial/spec defaults
@@ -13,7 +13,7 @@
   // ============================================================
   const ALLIYA_STYLES = `
     /* ============================================================
-       ALLIYA v9.2.4 - Scoped Gold Styles
+       ALLIYA v9.2.5 - Scoped Gold Styles
        Only affects elements with #alliyaModal and #alliyaFloatBtn
        ============================================================ */
     
@@ -720,7 +720,7 @@
   let marketQuoteCache = null;
   let dataReadyPromise = null;
 
-  const MARKET_QUOTE_URL = '/assets/data/indiaMarketQuote_2026-09-14.json';
+  const MARKET_QUOTE_URL = '/assets/data/marketQuotes.json';
 
   async function loadMarketQuotes() {
     if (!marketQuoteCache) {
@@ -759,7 +759,7 @@
 
       const readyText = document.getElementById('alliyaReadyText');
       if (readyText) {
-        readyText.textContent = 'Live trade data ready';
+        readyText.textContent = 'Trade data ready — prices subject to confirmation';
       }
 
       return {
@@ -772,6 +772,7 @@
     })().catch(err => {
       const readyText = document.getElementById('alliyaReadyText');
       if (readyText) readyText.textContent = 'Trade data connection needs attention';
+      dataReadyPromise = null;
       throw err;
     });
 
@@ -817,13 +818,10 @@
   }
 
   function findStockMatches(stock, queryTerms) {
+    const query = queryTerms.join(' ').trim();
     return stock.filter(item => {
       const name = normalize(item.name);
-      const origin = normalize(item.origin);
-      const packaging = normalize(item.packaging || '');
-      return queryTerms.some(term =>
-        name.includes(term) || origin.includes(term) || packaging.includes(term)
-      );
+      return name.length > 3 && query.includes(name);
     });
   }
 
@@ -885,7 +883,7 @@
     if (q.includes('shahid')) {
       return { title: '✨ About Shahid Bashir', summary: "Founder of Grains Hub, GhutraTech, and Ghutra Goods Wholesaler LLC." };
     }
-    if (q.includes('dubai') || q.includes('al ras') || q.includes('deira')) {
+    if (/^(?:where (?:are|is) (?:you|grains hub)|where is your office|about dubai|about al ras|dubai|al ras|deira)[?. ]*$/i.test(q)) {
       return { title: '✨ Dubai & Al Ras', summary: "Grains Hub operates from Al Ras, Deira — Dubai's historic wholesale grain district." };
     }
     return null;
@@ -1006,83 +1004,59 @@
     ].some(v => s.includes(v));
   }
 
+  function htmlEscape(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+
   function findMarketRows(q) {
-    if (window.GrainsHubData && typeof window.GrainsHubData.findMarketQuotes === 'function') {
-      return window.GrainsHubData.findMarketQuotes(q);
-    }
-
-    const query = normalize(q).replace(/[^a-z0-9]+/g, ' ').trim();
-    const compactQ = query.replace(/\s+/g, '');
-
-    return (marketQuoteCache || []).filter(row => {
-      const variety = normalize(row.variety).replace(/[^a-z0-9]+/g, '');
-      const processing = normalize(row.processing);
-      const matchVariety = compactQ.includes(variety) || variety.includes(compactQ);
-      const matchProcessing = !(
-        query.includes('golden') || query.includes('steam') ||
-        query.includes('sella') || query.includes('raw') ||
-        query.includes('parboil')
-      ) || processing.split(/\s+/).some(x => query.includes(x));
-      return matchVariety && matchProcessing;
-    });
+    const D = window.GrainsHubData;
+    return D && D.findMarketQuotes ? D.findMarketQuotes(q) : [];
   }
 
   function marketQuoteResponse(q, rows) {
     if (!rows || !rows.length) return null;
+    const list = rows.slice(0, 8).map(r =>
+      `<strong>${htmlEscape(r.variety)} ${htmlEscape(r.processing === 'White Sella' ? 'Creamy Sella' : r.processing)}</strong> — USD ${Number(r.priceUSDPerMT).toLocaleString()} / MT • FOB ${htmlEscape(r.port || 'origin')}<br>Origin: ${htmlEscape(r.origin)} • ${htmlEscape(r.quoteDate || 'Date not supplied')}<br>Crop: ${htmlEscape(r.crop || 'Not confirmed')} • Packing: ${htmlEscape(r.packing || 'Not confirmed')}<br>Source: ${htmlEscape(r.supplier || 'Supplier observation')}`
+    ).join('<br><br>');
+    return buildResponse('🌾 Origin market observation',
+      'These are dated indicative supplier prices, not confirmed Grains Hub sales offers.',
+      [{heading:'FOB price per MT', body:list},
+       {heading:'Commercial terms',body:'Freight and insurance are not included. Confirm crop, packing, quantity, validity and destination before booking. No automatic CIF calculation.'}]);
+  }
 
-    const exactProcessing =
-      normalize(q).includes('golden') ? 'Golden Sella' :
-      normalize(q).includes('lemon') ? 'Lemon Sella' :
-      (normalize(q).includes('white sella') || normalize(q).includes('creamy')) ? 'White Sella' :
-      normalize(q).includes('parboil') ? 'Parboiled' :
-      normalize(q).includes('steam') ? 'Steam' :
-      /\bsella\b/i.test(q) ? 'Sella' :
-      /\braw\b/i.test(q) ? 'Raw' : null;
+  function requestedBasis(q) {
+    const t = normalize(q);
+    if (/\bcfr\b|\bcnf\b|c&f/.test(t)) return 'CFR_DUBAI';
+    if (/\bcif\b/.test(t)) return 'CIF_DUBAI';
+    if (/\bfob\b/.test(t)) return 'FOB_ORIGIN';
+    if (/ready stock|in stock|dubai stock|ex[ -]?warehouse|\baed\b|local stock|available stock/.test(t)) return 'DUBAI_STOCK';
+    return null;
+  }
 
-    if (!exactProcessing && rows.length > 1) {
-      const first = rows[0];
-      const list = rows.slice(0, 6).map(r =>
-        `• <strong>${r.variety} ${r.processing}</strong> — <strong>USD ${Number(r.priceUSDPerMT).toLocaleString()}</strong> / MT FOB India Port`
-      ).join('<br>');
+  function commercialMatch(q, identity, basis) {
+    const D = window.GrainsHubData;
+    if (!D || !identity.variety) return [];
+    let rows = D.all().filter(p => p.variety === identity.variety);
+    if (identity.origin) rows = rows.filter(p => p.originCountry === identity.origin);
+    if (identity.processing) rows = rows.filter(p => p.processing === identity.processing || (identity.processing === 'Sella' && p.processing === 'White Sella'));
+    if (identity.crop) rows = rows.filter(p => p.crop === identity.crop);
+    if (basis) rows = rows.filter(p => p.priceBasis === basis);
+    const size = normalize(q).match(/\b(\d+(?:\.\d+)?)\s*kg\b/);
+    if (size) rows = rows.filter(p => p.packageKg === Number(size[1]));
+    if (/non[ -]?woven/i.test(q)) rows = rows.filter(p => /non[ -]?woven/i.test(p.packaging));
+    if (/\bpp\b/i.test(q)) rows = rows.filter(p => /\bpp\b/i.test(p.packaging) && !/non[ -]?woven/i.test(p.packaging));
+    const broken = normalize(q).match(/(\d+(?:\.\d+)?)\s*%/);
+    if (broken) rows = rows.filter(p => p.brokenPercent === Number(broken[1]) || new RegExp('(?:^|\\D)' + Number(broken[1]) + '\\s*%').test(p.name));
+    return rows;
+  }
 
-      return buildResponse(
-        `🇮🇳 ${first.variety} — India Market`,
-        `Latest Amafhh International FOB India Port observation dated <strong>14 September 2026</strong>.`,
-        [
-          { heading: '💰 Current quote', body: list },
-          { heading: '📦 Quote basis', body: '<strong>50 KG White PP Bag</strong> • FOB India Port • COC not included • CIF/freight quoted separately by destination.' },
-          { heading: '⚠️ Trade note', body: 'This is an origin-market observation. It is <strong>not</strong> a Dubai CIF price, and Alliya does not add freight to it.' }
-        ]
-      );
-    }
-
-    let row = rows[0];
-    if (exactProcessing) {
-      const exact = rows.find(r => normalize(r.processing) === normalize(exactProcessing));
-      if (exact) row = exact;
-    }
-
-    const crop = row.crop ? ` • Crop ${row.crop}` : '';
-    const price = Number(row.priceUSDPerMT).toLocaleString(undefined, { maximumFractionDigits: 2 });
-
-    return buildResponse(
-      `🇮🇳 ${row.variety} ${row.processing}`,
-      `Latest observed supplier quote: <strong>USD ${price} / MT</strong> FOB India Port${crop}.`,
-      [
-        {
-          heading: '💰 Price',
-          body: `<strong>USD ${price} / MT</strong><br>Basis: <strong>FOB India Port</strong><br>Packing: <strong>${row.packing || '50 KG White PP Bag'}</strong>`
-        },
-        {
-          heading: '🏢 Source',
-          body: `<strong>${row.supplier || 'Supplier quote'}</strong> • ${row.sourceDocument || 'FOB Rice Price Offer – India'} • ${row.quoteDate || '14 September 2026'}`
-        },
-        {
-          heading: '🚢 CIF / freight',
-          body: 'Not included in this FOB number. Freight/CIF must be quoted separately for the destination. <strong>No freight is added automatically.</strong>'
-        }
-      ]
-    );
+  function commercialResponse(rows) {
+    const D = window.GrainsHubData;
+    return buildResponse('📋 Grains Hub commercial references',
+      'Last-listed commercial prices are not an executable quotation. Confirm current price and quantity with the Trade Desk.',
+      [{heading:'Matching listings', body:rows.slice(0,8).map(p => 
+        `<strong>${htmlEscape(p.name)}</strong> • ${htmlEscape(p.origin)}<br>${htmlEscape(p.packaging || 'Packing on request')}<br>${htmlEscape(D.formatPrice(p))}<br>${p.availability === 'IN_STOCK' && p.stockMT != null ? htmlEscape(p.stockMT) + ' MT listed' : p.availability === 'BOOKING' ? 'Booking / shipment request' : 'Availability on request'}`
+      ).join('<br><br>')}]);
   }
 
   // Supplier identity must be resolved before legacy knowledge and generic stock matching.
@@ -1150,30 +1124,34 @@
         return;
       }
 
-      // Exact market quote layer — never substitute another variety's price.
-      if ((marketQuoteIntent(q) || hasKnownMarketIdentity(q)) && (window.GrainsHubData || marketQuoteCache)) {
-        const marketRows = findMarketRows(userQuery);
-        if (marketRows.length) {
-          await new Promise(r => setTimeout(r, 500));
-          const html = marketQuoteResponse(userQuery, marketRows);
-          if (html) {
-            setReply(replyBox, html);
-            input.focus();
-            return;
-          }
-        }
-      }
+      const [stock, suppliers, knowledge] = await Promise.all([loadStock(), loadSuppliers(), loadKnowledge()]);
 
-      const [stock, suppliers, knowledge] = await Promise.all([
-        loadStock(),
-        loadSuppliers(),
-        loadKnowledge()
-      ]);
-
-      // Supplier first: prevent stale knowledge and generic stock matches from hijacking partner profiles.
+      // Keep partner profile navigation ahead of product price matches.
       const supplierMatch = matchTradingPartner(userQuery, suppliers);
       if (supplierMatch) {
         setReply(replyBox, renderTradingPartner(supplierMatch));
+        input.focus();
+        return;
+      }
+
+      const D = window.GrainsHubData;
+      if (D && D.ready) await D.ready();
+      const identity = D && D.parseQueryIdentity ? D.parseQueryIdentity(userQuery) : null;
+      const basis = requestedBasis(q);
+      if (identity && identity.variety) {
+        const packingRequested = /non[ -]?woven|\bpp\b|\b\d+\s*kg\b/i.test(q);
+        // Only publish a supplier observation when user has not requested an unverified packing.
+        const marketRows = (!basis || basis === 'FOB_ORIGIN') && !packingRequested ? findMarketRows(userQuery) : [];
+        const matches = commercialMatch(userQuery, identity, basis);
+        let html = marketRows.length && (!basis || basis === 'FOB_ORIGIN') ? marketQuoteResponse(userQuery, marketRows) : matches.length ? commercialResponse(matches) : null;
+        if (!html) html = buildResponse('Quote on request','No dated price with the requested origin, variety, processing, crop, packing and price basis could be confirmed. Please request a Trade Desk quote.');
+        await new Promise(r => setTimeout(r, 500));
+        setReply(replyBox, html);
+        input.focus();
+        return;
+      }
+      if (basis && /price|rate|quote|stock|available|rice/i.test(q)) {
+        setReply(replyBox, buildResponse('Tell me the variety','Please specify the rice variety, origin, processing and packing so I can check the requested price basis.'));
         input.focus();
         return;
       }
@@ -1209,25 +1187,10 @@
 
       if (stockMatches.length > 0) {
         const primary = stockMatches[0];
-        const supplier = findSupplierForProduct(suppliers, primary.name);
+        const supplier = null; // Supplier relationship must be explicit in the listing.
 
-        // Commercial basis is read from the record; no freight is added here.
-        let priceText = 'Price on request';
-        if (window.GrainsHubData && typeof window.GrainsHubData.normalize === 'function') {
-          const normalized = window.GrainsHubData.normalize(primary, 0);
-          const commercial = window.GrainsHubData.commercialPrice
-            ? window.GrainsHubData.commercialPrice(normalized)
-            : null;
-
-          if (commercial && commercial.amount !== null) {
-            priceText = `${commercial.currency || ''} ${Number(commercial.amount).toLocaleString(undefined, { maximumFractionDigits: 2 })} / MT — ${commercial.label}`;
-          } else if (primary.price != null) {
-            priceText = `${primary.price} / ${primary.size || 'package'}`;
-          }
-        } else if (primary.price != null) {
-          priceText = `${primary.price} / ${primary.size || 'package'}`;
-        }
-
+        const normalized = window.GrainsHubData?.normalize(primary, 0);
+        const priceText = normalized ? window.GrainsHubData.formatPrice(normalized) : 'Price on request';
         const originFlag = normalize(primary.origin).includes('india') ? '🇮🇳' :
           normalize(primary.origin).includes('pakistan') ? '🇵🇰' :
           normalize(primary.origin).includes('thailand') ? '🇹🇭' : '🌍';
@@ -1238,14 +1201,14 @@
           replyBox,
           buildResponse(
             `${originFlag} ${primary.name}`,
-            `${primary.name} is available in the Grains Hub commercial data.`,
+            `${primary.name} is listed in the Grains Hub catalogue; confirm availability.`,
             [
               {
                 heading: '📋 Product overview',
                 body:
                   `<strong>Origin:</strong> ${primary.origin || 'Not specified'}<br>` +
                   `<strong>Packaging:</strong> ${primary.packaging || 'Not specified'}<br>` +
-                  `<strong>Stock:</strong> ${primary.stock || 'Availability on request'}`
+                  `<strong>Stock:</strong> ${primary.availabilityStatus === 'RECONFIRM' ? 'Availability on request' : (primary.stock || 'Availability on request')}`
               },
               {
                 heading: '💰 Pricing',
@@ -1355,7 +1318,7 @@
       input.focus();
 
     } catch (err) {
-      console.error('[Alliya v9.2.4] Error:', err);
+      console.error('[Alliya v9.2.5] Error:', err);
       const errPack = recover('network');
       setReply(replyBox, buildResponse(
         errPack.title,
@@ -1378,7 +1341,7 @@
       modal.classList.add('active');
     }
     if (intro) {
-      intro.innerHTML = `<p><strong>✨ Hello!</strong> I'm Alliya, your grain trade assistant at Grains Hub.</p><p>Ask me about live market prices, stock, suppliers, FCL booking, compliance, or documentation.</p>`;
+      intro.innerHTML = `<p><strong>✨ Hello!</strong> I'm Alliya, your grain trade assistant at Grains Hub.</p><p>Ask me about dated market prices, stock, suppliers, FCL booking, compliance, or documentation.</p>`;
     }
     const readyText = document.getElementById('alliyaReadyText');
     if (readyText && !dataReadyPromise) readyText.textContent = 'Connecting to live trade data…';
@@ -1452,9 +1415,9 @@
     injectStyles();
     injectHTML();
     setupEvents();
-    preloadAlliyaData().catch(err => console.warn('[Alliya v9.2.4] Preload:', err));
+    preloadAlliyaData().catch(err => console.warn('[Alliya v9.2.5] Preload:', err));
 
-    console.log('%c✨ Alliya v9.2.4 - Scoped Gold Procurement Edition', 'font-size:20px; font-weight:bold; color:#c49b3f;');
+    console.log('%c✨ Alliya v9.2.5 - Scoped Gold Procurement Edition', 'font-size:20px; font-weight:bold; color:#c49b3f;');
     console.log('%c💡 Click the gold button to open', 'font-size:14px; color:#a8842e;');
     console.log('%c🔗 All links, emails, and phone numbers are clickable!', 'font-size:13px; color:#c49b3f;');
   }
@@ -1474,7 +1437,7 @@
     open: openModal,
     close: closeModal,
     ready: preloadAlliyaData,
-    version: '9.2.4'
+    version: '9.2.5'
   };
 
 })();
