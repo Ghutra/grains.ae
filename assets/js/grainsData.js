@@ -1,12 +1,12 @@
 /* ============================================================
-   GRAINS HUB — grainsData.js v4.1
+   GRAINS HUB — grainsData.js v4.2
    LADY STARK / CANONICAL COMMERCIAL DATA LAYER
 
    Source layers:
      1) /assets/data/stock.json
         -> live Grains Hub commercial stock / booking
-     2) /assets/data/indiaMarketQuote_2026-09-14.json
-        -> latest Amafhh India FOB market observation
+     2) /assets/data/marketQuotes.json
+        -> dated origin market observations
 
    Rules:
    - Exact product identity before price selection.
@@ -20,9 +20,9 @@
   'use strict';
 
   const CONFIG = {
-    VERSION: '4.1',
+    VERSION: '4.2',
     STOCK_URL: '/assets/data/stock.json',
-    MARKET_QUOTE_URL: '/assets/data/indiaMarketQuote_2026-09-14.json',
+    MARKET_QUOTE_URL: '/assets/data/marketQuotes.json',
     CACHE_TTL_MS: 300000
   };
 
@@ -50,7 +50,9 @@
 
   function num(v) {
     if (v === null || v === undefined || v === '') return null;
-    const n = Number(String(v).replace(/,/g, '').replace(/[^\d.-]/g, ''));
+    const cleaned = String(v).replace(/,/g, '').replace(/[^\d.-]/g, '');
+    if (!/[0-9]/.test(cleaned)) return null;
+    const n = Number(cleaned);
     return Number.isFinite(n) ? n : null;
   }
 
@@ -82,7 +84,16 @@
   function canonicalVariety(v) {
     const s = compact(v);
 
-    if (s.includes('pr1114') || s.includes('pr11') || s.includes('pr14')) return 'PR-11/14';
+    if (s.includes('pr1114')) return 'PR-11/14';
+    if (s.includes('pr11')) return 'PR-11';
+    if (s.includes('pr14')) return 'PR-14';
+    if (s.includes('irri6')) return 'IRRI-6';
+    if (s.includes('irri9') || s.includes('c9')) return 'IRRI-9';
+    if (/\b(?:pk\s*)?386\b/.test(normalizeText(v))) return '386';
+    if (/\b(?:pk\s*)?385\b/.test(normalizeText(v))) return '385';
+    if (s.includes('d98')) return 'D-98';
+    if (s.includes('ks282')) return 'KS-282';
+    if (s.includes('superbasmati')) return 'Super Basmati';
     if (s.includes('pr106')) return 'PR-106';
     if (s.includes('pr47')) return 'PR-47';
     if (s.includes('pr26')) return 'PR-26';
@@ -91,7 +102,7 @@
     if (s.includes('rh10')) return 'RH-10';
     if (s.includes('sharbati')) return 'Sharbati';
     if (s.includes('sugandha')) return 'Sugandha';
-    if (s === 'taj' || s.startsWith('taj')) return 'Taj';
+    if (/\btaj\b/i.test(normalizeText(v))) return 'Taj';
     if (s.includes('pusa')) return 'PUSA';
     if (s.includes('1401')) return '1401';
     if (s.includes('1885')) return '1885';
@@ -108,12 +119,12 @@
     if (!s) return '';
     if (s.includes('golden')) return 'Golden Sella';
     if (s.includes('lemon')) return 'Lemon Sella';
-    if (s.includes('white') || s.includes('creamy')) return 'White Sella';
+    if (s.includes('white sella') || s.includes('creamy')) return 'White Sella';
     if (s.includes('parboil')) return 'Parboiled';
     if (s.includes('steam')) return 'Steam';
     if (s.includes('brown')) return 'Brown';
-    if (s === 'sella') return 'Sella';
-    if (s.includes('raw')) return 'Raw';
+    if (/\bsella\b/.test(s)) return 'Sella';
+    if (s.includes('raw') || s.includes('white rice') || s === 'white') return 'Raw';
     return txt(v);
   }
 
@@ -193,6 +204,7 @@
   }
 
   function availability(x) {
+    if (x && x.availabilityStatus === 'RECONFIRM') return 'UNKNOWN';
     const a = txt(x && (x.availability || x.status || x.stockStatus)).toLowerCase();
     if (x && (x.isBooking === true || x.booking === true ||
       /booking|pre[\s-]?booking|on[\s-]?request/.test(a))) return 'BOOKING';
@@ -218,19 +230,22 @@
 
   function basis(x, c, a) {
     const b = txt(x && (x.priceBasis || x.basis || x.tradeBasis)).toUpperCase();
-    if (/CIF|CFR|C&F/.test(b)) return BASIS.CIF_DUBAI;
+    if (b === 'BOOKING_UNSPECIFIED') return b;
+    if (/CFR|C&F/.test(b)) return 'CFR_DUBAI';
+    if (/CIF/.test(b)) return BASIS.CIF_DUBAI;
     if (/FOB/.test(b)) return BASIS.FOB_ORIGIN;
     if (/DUBAI.?STOCK|LOCAL|STOCK/.test(b)) return BASIS.DUBAI_STOCK;
     if (c === 'AED' && a !== 'BOOKING') return BASIS.DUBAI_STOCK;
 
     // Legacy USD stock records without an explicit basis are treated as
     // commercial stock, NOT as FOB and NOT as FOB + freight.
-    if (c === 'USD') return BASIS.CIF_DUBAI;
+    if (c === 'USD') return 'BOOKING_UNSPECIFIED';
 
     return null;
   }
 
   function stockMT(x, kg) {
+    if (x && x.availabilityStatus === 'RECONFIRM') return null;
     const direct = first(x, ['stockQuantityMT', 'quantityMT', 'availableMT']);
     if (direct !== null) return direct;
 
@@ -273,8 +288,8 @@
       origin,
       originCountry: originKey(origin),
       variety: canonicalVariety(x && (x.variety || x.riceVariety || name)),
-      crop: txt(x && (x.crop || x.year || x.cropYear)),
-      processing: canonicalProcessing(x && (x.processing || x.process || x.type || x.form)),
+      crop: cropKey(x && (x.crop || x.year || x.cropYear || (txt(x.packaging).match(/\b20\d{2}\b/) || [])[0])),
+      processing: canonicalProcessing(x && (x.processing || x.process || x.form || name)),
       supplier: txt(x && (x.supplier || x.supplierName)),
       supplierTier: txt(x && (x.supplierTier || x.badge || x.tier)),
       grainType: txt(x && (x.grainType || x.type || x.category)),
@@ -282,14 +297,16 @@
       packaging: txt(x && (x.packaging || x.pack || x.package)),
       packageKg: kg,
       availability: a,
-      rawStock: x && x.stock != null ? x.stock : null,
-      stockBags: first(x, ['stockBags', 'bagCount', 'quantityBags']),
+      rawStock: x && x.availabilityStatus !== 'RECONFIRM' && x.stock != null ? x.stock : null,
+      stockBags: x.availabilityStatus === 'RECONFIRM' ? null : first(x, ['stockBags', 'bagCount', 'quantityBags']),
       stockMT: stockMT(x, kg),
       currency: c,
       price: p,
+      priceStatus: x.priceStatus || (x.priceAsOf ? 'CONFIRMED' : 'RECONFIRM'),
+      priceAsOf: x.priceAsOf || null,
       priceUnit: u,
       priceBasis: basis(x, c, a),
-      pricePerKg,
+      pricePerKg: x.priceStatus === 'RECONFIRM' || !x.priceAsOf ? null : pricePerKg,
       pricePerMT,
       fobUSDPerMT: first(x, ['fobUSDPerMT', 'fobPriceUSDPerMT']),
       freightUSDPerMT: first(x, ['freightUSDPerMT', 'freightPerMT', 'oceanFreightUSDPerMT']),
@@ -307,7 +324,7 @@
         origin,
         variety: x && (x.variety || x.riceVariety || name),
         crop: x && (x.crop || x.year || x.cropYear),
-        processing: x && (x.processing || x.process || x.type || x.form),
+        processing: x && (x.processing || x.process || x.form || name),
         brokenPercent: first(x, ['brokenPercent', 'broken', 'breakagePercent']),
         grainLengthMM: first(x, ['grainLengthMM', 'grainSizeMM', 'lengthMM']),
         packaging: x && (x.packaging || x.pack || x.package)
@@ -357,6 +374,7 @@
   }
 
   async function load(force) {
+    if (state.loadingPromise) return state.loadingPromise;
     const fresh = state.loadedAt && Date.now() - state.loadedAt < CONFIG.CACHE_TTL_MS;
     if (!force && fresh && state.products.length) return state.products.slice();
 
@@ -418,7 +436,8 @@
   }
 
   async function ready() {
-    if (state.products.length || state.quotes.length) {
+    if (state.loadingPromise) await state.loadingPromise;
+    if (state.loadedAt && Date.now() - state.loadedAt < CONFIG.CACHE_TTL_MS && state.products.length) {
       return {
         products: state.products.slice(),
         quotes: state.quotes.slice()
@@ -448,11 +467,11 @@
   }
 
   function formatPrice(p) {
-    if (!p || p.price === null) return 'Price on request';
-    if (p.priceUnit === 'MT') return `${p.currency || ''} ${p.price.toLocaleString(undefined, { maximumFractionDigits: 2 })} / MT`;
-    if (p.priceUnit === 'KG') return `${p.currency || ''} ${p.price.toLocaleString(undefined, { maximumFractionDigits: 4 })} / kg`;
-    if (p.packageKg) return `${p.currency || ''} ${p.price.toLocaleString(undefined, { maximumFractionDigits: 2 })} / ${p.packageKg}kg`;
-    return `${p.currency || ''} ${p.price.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+    if (!p || p.price == null) return 'Price on request';
+    const amount = p.price.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    const unit = p.priceUnit === 'PACKAGE' ? (p.packageKg ? p.packageKg + 'kg' : 'package') : p.priceUnit === 'KG' ? 'kg' : 'MT';
+    const basis = {FOB_ORIGIN:'FOB', CIF_DUBAI:'CIF Dubai', CFR_DUBAI:'CFR Dubai', DUBAI_STOCK:'Dubai stock', BOOKING_UNSPECIFIED:'basis unconfirmed'}[p.priceBasis] || 'basis unconfirmed';
+    return (p.priceStatus === 'RECONFIRM' ? 'Last listed: ' : '') + `${p.currency || ''} ${amount} / ${unit} • ${basis}` + (p.priceStatus === 'RECONFIRM' ? ' • reconfirm' : '');
   }
 
   function customPackingPrice(p) {
@@ -464,21 +483,13 @@
   }
 
   function cifPrice(p, packing) {
-    if (!p) return null;
+    if (!p || p.priceStatus === 'RECONFIRM') return null;
 
     // IMPORTANT:
     // If the record already has CIF Dubai, return it exactly.
     // Never add freight to an existing CIF number.
     if (p.priceBasis === BASIS.CIF_DUBAI && p.pricePerMT !== null) {
       return p.pricePerMT;
-    }
-
-    const fob = packing === PACKING.CUSTOM_NONWOVEN
-      ? customPackingPrice(p)
-      : p.fobUSDPerMT;
-
-    if (fob !== null && p.freightUSDPerMT !== null) {
-      return fob + p.freightUSDPerMT;
     }
 
     return p.cifDubaiUSDPerMT;
@@ -488,25 +499,13 @@
     const q = normalizeText(query);
     const c = compact(q);
 
-    const varieties = [
-      'PR-11/14','PR-106','PR-47','PR-26','Sona Masoori','IR-64',
-      'RH-10','Sharbati','Sugandha','Taj','PUSA','1401','1885',
-      '1847','1718','1509','1121'
-    ];
-
-    let variety = null;
-    for (const v of varieties) {
-      const vc = compact(v);
-      if (c.includes(vc)) {
-        variety = v;
-        break;
-      }
-    }
-
+    const known = canonicalVariety(query);
+    const varieties = ['PR-11/14','PR-11','PR-14','PR-106','PR-47','PR-26','IRRI-6','IRRI-9','386','385','D-98','KS-282','Super Basmati','Sona Masoori','IR-64','RH-10','Sharbati','Sugandha','Taj','PUSA','1401','1885','1847','1718','1509','1121'];
+    const variety = varieties.includes(known) ? known : null;
     const processing =
-      c.includes('goldensella') ? 'Golden Sella' :
-      c.includes('lemonsella') ? 'Lemon Sella' :
-      (c.includes('whitesella') || c.includes('creamysella')) ? 'White Sella' :
+      /\bgolden\b/.test(q) ? 'Golden Sella' :
+      /\blemon\b/.test(q) ? 'Lemon Sella' :
+      (c.includes('whitesella') || /\bcreamy\b/.test(q)) ? 'White Sella' :
       c.includes('parboiled') ? 'Parboiled' :
       c.includes('steam') ? 'Steam' :
       c.includes('brown') ? 'Brown' :
@@ -514,23 +513,26 @@
       /\braw\b|\bwhite\b/.test(q) ? 'Raw' :
       null;
 
-    const yearMatch = q.match(/\b(2025|2026)\b/);
+    const yearMatch = q.match(/\b(20\d{2})\b/);
     const crop = yearMatch ? yearMatch[1] : null;
 
-    return { variety, processing, crop };
+    const origin = /\bpakistan(?:i)?\b/.test(q) ? 'Pakistan' : /\bindia(?:n)?\b/.test(q) ? 'India' : /\bthai(?:land)?\b/.test(q) ? 'Thailand' : null;
+    return { variety, processing, crop, origin };
   }
 
   function findMarketQuotes(query, options) {
     const opts = options || {};
     const parsed = parseQueryIdentity(query);
-    let rows = state.quotes.slice();
+    if (!parsed.variety) return [];
+    let rows = state.quotes.filter(r => r.priceUSDPerMT !== null);
+    if (parsed.origin) rows = rows.filter(r => r.origin === parsed.origin);
 
     if (parsed.variety) {
       rows = rows.filter(r => r.variety === parsed.variety);
     }
 
     if (parsed.processing) {
-      rows = rows.filter(r => r.processing === parsed.processing);
+      rows = rows.filter(r => r.processing === parsed.processing || (parsed.processing === 'Sella' && r.processing === 'White Sella'));
     }
 
     if (parsed.crop) {
@@ -551,6 +553,8 @@
   }
 
   function findExactMarketQuote(query) {
+    const identity = parseQueryIdentity(query);
+    if (!identity.variety || !identity.processing) return null;
     const rows = findMarketQuotes(query);
     if (!rows.length) return null;
 
@@ -571,7 +575,7 @@
   }
 
   function commercialPrice(p) {
-    if (!p) return null;
+    if (!p || p.priceStatus === 'RECONFIRM') return null;
 
     if (p.priceBasis === BASIS.CIF_DUBAI) {
       return {
@@ -638,7 +642,7 @@
   // Start loading immediately. UI may render before it finishes,
   // but Alliya will await the same promise and never tell the buyer
   // to refresh just because the data is still loading.
-  GrainsHubData.load(false).catch(err => {
+  window.GrainsHubData.load(false).catch(err => {
     console.warn('[GrainsHubData] Initial load failed:', err);
   });
 
