@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Market Pulse – Live Grain Prices in Dubai | Grains Hub</title>
-  <meta name="description" content="Real-time B2B grain prices in Dubai - Jebel Ali & Al Ras. Irri-6, 1121 Sella, Creamy Sella & more. Updated daily." />
+  <meta name="description" content="Dated B2B grain price observations and commercial references for Dubai. Confirm prices and availability with the Trade Desk." />
   <meta name="keywords" content="grain prices, grains, Rice, Dubai market, Jebel Ali, Al Ras, Basmati, Irri 6, FCL" />
   <link rel="canonical" href="https://grains.ae/pulse/index.html" />
   <link rel="icon" href="/favicon.png" type="image/png" />
@@ -627,11 +627,11 @@
   ============================================================ -->
   <section class="pulse-hero">
     <h1>🌾 Market Pulse</h1>
-    <p>Real-time grain prices from Jebel Ali, Al Ras &amp; verified suppliers.</p>
+    <p>Dated origin market observations and Dubai commercial references.</p>
     <p class="last-updated">
       <i class="fas fa-clock"></i>
-      Last updated: <strong id="last-updated">Loading...</strong>
-      <span style="margin-left:12px;font-weight:400;opacity:0.6;">• Auto-refreshes every 60 seconds</span>
+      Latest supplier observation: <strong id="last-updated">Loading...</strong>
+      <span style="margin-left:12px;font-weight:400;opacity:0.6;">• Checks for data every 60 seconds</span>
     </p>
     <p id="market-mood" style="margin-top:8px;font-size:14px;opacity:0.8;"></p>
   </section>
@@ -653,7 +653,7 @@
         <h2>Turn market information into a trade decision.</h2>
         <p>Compare the same product on a clear commercial basis, see what is available or bookable, then move directly to quote or FCL request. No hidden freight is added to displayed CIF.</p>
       </div>
-      <div class="desk-live"><span class="desk-live-dot"></span> LIVE DATA LAYER</div>
+      <div class="desk-live"><span class="desk-live-dot"></span> DATED DATA LAYER</div>
     </div>
 
     <div class="trade-desk-stats">
@@ -665,7 +665,7 @@
       <div class="desk-stat">
         <span class="desk-stat-label">Ready / in stock</span>
         <span class="desk-stat-value" id="td-ready">—</span>
-        <span class="desk-stat-sub">lines carrying availability</span>
+        <span class="desk-stat-sub">confirmed ready lines</span>
       </div>
       <div class="desk-stat">
         <span class="desk-stat-label">Booking lines</span>
@@ -675,7 +675,7 @@
       <div class="desk-stat">
         <span class="desk-stat-label">FOB observations</span>
         <span class="desk-stat-value" id="td-fob">—</span>
-        <span class="desk-stat-sub">exact identity matches</span>
+        <span class="desk-stat-sub">dated supplier observations</span>
       </div>
     </div>
 
@@ -686,7 +686,7 @@
           <div class="desk-step">
             <span class="desk-step-num">1</span>
             <strong>Compare</strong>
-            <span>Choose Dubai Stock, FOB Origin or explicit CIF Dubai.</span>
+            <span>Choose Dubai Stock, FOB Origin, explicit CIF Dubai or booking references with terms TBC.</span>
           </div>
           <div class="desk-step">
             <span class="desk-step-num">2</span>
@@ -752,7 +752,7 @@
               <th class="col-product" data-sort="product" style="cursor:pointer;">Product ↕</th>
               <th class="col-price" data-sort="priceRaw" style="cursor:pointer;">Price ↕</th>
               <th class="col-trend" data-sort="trendChange" style="cursor:pointer;">Trend ↕</th>
-              <th class="col-supplier" data-sort="supplier" style="cursor:pointer;">Qty Available ↕</th>
+              <th class="col-supplier" data-sort="supplier" style="cursor:pointer;">Availability ↕</th>
               <th class="col-meta">Supplier</th>
               <th class="col-action">Action</th>
             </tr>
@@ -798,13 +798,13 @@
   <!-- Canonical data layer loads stock + current market quote sources -->
 
  <!-- Canonical Grains Hub Data Layer -->
-<script src="/assets/js/grainsData.js"></script>
+<script src="/assets/js/grainsData.js?v=4.2"></script>
 
 <!-- Market Pulse v3.5 — Lady Stark Trade Desk Intelligence -->
-<script src="/assets/js/marketPulse.js?v=3.5"></script>
+<script src="/assets/js/marketPulse.js?v=3.6"></script>
  
   <!-- Alliya v9.2.1 (Universal AI Assistant) -->
-  <script src="/assets/js/alliya.js?v=9.2.1"></script>
+  <script src="/assets/js/alliya.js?v=9.2.5"></script>
 
   <!-- Include Handler (must be last) -->
   <script src="/assets/js/include.js"></script>
