@@ -1,11 +1,11 @@
 /* ============================================================
-   GRAINS HUB — Market Pulse v3.4
+   GRAINS HUB — Market Pulse v3.6
    LADY STARK / CANONICAL TRADE DESK
 
    DATA FLOW
      grainsData.js
        -> stock.json (commercial stock / booking)
-       -> indiaMarketQuote_2026-09-14.json (FOB observation)
+       -> marketQuotes.json (FOB observation)
        -> exact identity matching
        -> Pulse rendering
 
@@ -24,7 +24,7 @@
   'use strict';
 
   const CONFIG = {
-    VERSION: '3.5',
+    VERSION: '3.6',
     REFRESH_INTERVAL: 60000,
     NEWS_INTERVAL: 9000,
     MAX_CARDS: 6,
@@ -36,7 +36,8 @@
   const BASIS = {
     FOB_ORIGIN: 'FOB_ORIGIN',
     CIF_DUBAI: 'CIF_DUBAI',
-    DUBAI_STOCK: 'DUBAI_STOCK'
+    DUBAI_STOCK: 'DUBAI_STOCK',
+    BOOKING_UNSPECIFIED: 'BOOKING_UNSPECIFIED'
   };
 
   const PACKING = {
@@ -45,6 +46,7 @@
   };
 
   let pulseData = [];
+  let observationRows = [];
   let filteredData = [];
   let currentFilter = 'all';
   let currentSearch = '';
@@ -61,7 +63,9 @@
 
   function num(v) {
     if (v === null || v === undefined || v === '') return null;
-    const n = Number(String(v).replace(/,/g, '').replace(/[^\d.-]/g, ''));
+    const cleaned = String(v).replace(/,/g, '').replace(/[^\d.-]/g, '');
+    if (!/[0-9]/.test(cleaned)) return null;
+    const n = Number(cleaned);
     return Number.isFinite(n) ? n : null;
   }
 
@@ -168,6 +172,7 @@
   }
 
   function stockQuantity(raw) {
+    if (raw.availabilityStatus === 'RECONFIRM') return {value:null, unit:'unknown', mt:null};
     const kg = parseWeightKg(raw.size) || parseWeightKg(raw.packaging);
     const explicitMT = num(raw.stockQuantityMT ?? raw.quantityMT ?? raw.availableMT ?? raw.stockMT);
     if (explicitMT !== null) return { value: explicitMT, unit: 'MT', mt: explicitMT };
@@ -187,6 +192,7 @@
   }
 
   function availability(raw) {
+    if (raw.availabilityStatus === 'RECONFIRM') return 'UNKNOWN';
     const explicit = txt(raw.availability || raw.status || raw.stockStatus).toLowerCase();
     if (raw.booking === true || raw.isBooking === true || /booking|pre[\s-]?booking|on[\s-]?request/.test(explicit)) {
       return 'BOOKING';
@@ -203,12 +209,15 @@
 
   function inferBasis(raw) {
     const explicit = txt(raw.priceBasis || raw.basis || raw.tradeBasis).toUpperCase();
-    if (explicit.includes('CIF') || explicit.includes('CFR') || explicit.includes('C&F')) return BASIS.CIF_DUBAI;
+    if (explicit === 'BOOKING_UNSPECIFIED') return explicit;
+    if (explicit.includes('CFR') || explicit.includes('C&F')) return 'CFR_DUBAI';
+    if (explicit.includes('CIF')) return BASIS.CIF_DUBAI;
     if (explicit.includes('FOB')) return BASIS.FOB_ORIGIN;
     if (explicit.includes('DUBAI') || explicit.includes('STOCK') || explicit.includes('LOCAL')) return BASIS.DUBAI_STOCK;
 
     const p = txt(raw.price).toUpperCase();
-    if (p.includes('CIF') || p.includes('CFR') || p.includes('C&F')) return BASIS.CIF_DUBAI;
+    if (p.includes('CFR') || p.includes('C&F')) return 'CFR_DUBAI';
+    if (p.includes('CIF')) return BASIS.CIF_DUBAI;
     if (p.includes('FOB')) return BASIS.FOB_ORIGIN;
     if (p.includes('AED')) return BASIS.DUBAI_STOCK;
 
@@ -293,6 +302,8 @@
       availability: availability(raw),
       currency,
       price,
+      priceStatus: raw.priceStatus || (raw.priceAsOf ? 'CONFIRMED' : 'RECONFIRM'),
+      priceAsOf: raw.priceAsOf || null,
       priceUnit: unit,
       priceBasis: basis,
       pricePerKg,
@@ -307,163 +318,15 @@
     };
   }
 
-  function normalizeQuote(q, index) {
-    const name = `${q.variety || ''} ${q.processing || ''}`.trim();
-    return {
-      id: txt(q.id) || `quote-${index}`,
-      origin: canonicalOrigin(q.origin),
-      variety: canonicalVariety(q.variety),
-      processing: canonicalProcessing(q.processing),
-      crop: txt(q.crop),
-      price: num(q.priceUSDPerMT),
-      currency: 'USD',
-      unit: 'MT',
-      basis: txt(q.basis).toUpperCase() || BASIS.FOB_ORIGIN,
-      packing: txt(q.packing),
-      supplier: txt(q.supplier),
-      sourceType: txt(q.sourceType),
-      sourceDocument: txt(q.sourceDocument),
-      quoteDate: txt(q.quoteDate),
-      confidence: txt(q.confidence),
-      port: txt(q.port),
-      name
-    };
-  }
-
-  function quoteMatchesProduct(product, quote) {
-    if (product.origin !== quote.origin) return false;
-    if (product.variety !== quote.variety) return false;
-    if (!product.processing || !quote.processing || product.processing !== quote.processing) return false;
-    if (!cropsCompatible(product.crop, quote.crop)) return false;
-    return true;
-  }
-
-  function findExactQuote(product) {
-    if (!window.GrainsHubData || typeof window.GrainsHubData.marketQuotes !== 'function') return null;
-
-    const quotes = window.GrainsHubData.marketQuotes()
-      .map(normalizeQuote)
-      .filter(q => quoteMatchesProduct(product, q))
-      .filter(q => q.basis === BASIS.FOB_ORIGIN && q.currency === 'USD' && q.unit === 'MT');
-
-    if (!quotes.length) return null;
-
-    quotes.sort((a, b) => {
-      const da = a.quoteDate || '';
-      const db = b.quoteDate || '';
-      return db.localeCompare(da);
-    });
-
-    return quotes[0];
-  }
-
   function selectedPrice(product) {
-    /* ---------------- DUBAI STOCK ---------------- */
-    if (currentBasis === BASIS.DUBAI_STOCK) {
-      if (product.currency === 'AED') {
-        return {
-          amount: product.price,
-          currency: 'AED',
-          unit: product.priceUnit,
-          basis: BASIS.DUBAI_STOCK,
-          label: 'Dubai stock',
-          source: 'stock'
-        };
-      }
-
-      if (product.priceBasis === BASIS.CIF_DUBAI) {
-        return {
-          amount: product.pricePerMT ?? product.price,
-          currency: 'USD',
-          unit: 'MT',
-          basis: BASIS.CIF_DUBAI,
-          label: 'CIF Dubai',
-          source: 'stock'
-        };
-      }
-
-      if (product.price !== null) {
-        return {
-          amount: product.pricePerMT ?? product.price,
-          currency: product.currency || 'USD',
-          unit: product.priceUnit || 'MT',
-          basis: product.priceBasis || 'BOOKING_UNSPECIFIED',
-          label: product.priceBasis === 'BOOKING_UNSPECIFIED' ? 'Booking quote' : product.priceBasis,
-          source: 'stock'
-        };
-      }
-
-      return null;
+    if (product.observation) {
+      if (currentBasis !== BASIS.FOB_ORIGIN || currentPacking === PACKING.CUSTOM_NONWOVEN) return null;
+      return {amount:product.price, currency:'USD', unit:'MT', basis:BASIS.FOB_ORIGIN, label:'FOB ' + product.port, source:'market_quote', quote:product.observation};
     }
-
-    /* ---------------- FOB ORIGIN ---------------- */
-    if (currentBasis === BASIS.FOB_ORIGIN) {
-      const quote = findExactQuote(product);
-
-      if (quote) {
-        return {
-          amount: quote.price,
-          currency: 'USD',
-          unit: 'MT',
-          basis: BASIS.FOB_ORIGIN,
-          label: 'FOB India Port',
-          source: 'market_quote',
-          quote
-        };
-      }
-
-      if (product.priceBasis === BASIS.FOB_ORIGIN && product.pricePerMT !== null) {
-        return {
-          amount: product.pricePerMT,
-          currency: product.currency || 'USD',
-          unit: 'MT',
-          basis: BASIS.FOB_ORIGIN,
-          label: 'FOB origin',
-          source: 'stock'
-        };
-      }
-
-      return null;
-    }
-
-    /* ---------------- CIF DUBAI ---------------- */
-    if (currentBasis === BASIS.CIF_DUBAI) {
-      /*
-        Explicit CIF only.
-        No +260 freight. No +250 stock convention. No estimate.
-      */
-      if (product.priceBasis === BASIS.CIF_DUBAI && product.pricePerMT !== null) {
-        return {
-          amount: product.pricePerMT,
-          currency: 'USD',
-          unit: 'MT',
-          basis: BASIS.CIF_DUBAI,
-          label: 'CIF Dubai',
-          source: 'stock'
-        };
-      }
-
-      /*
-        If a source record has explicit CIF fields, use them exactly.
-        This is deliberately separate from FOB quotes.
-      */
-      const raw = product.raw || {};
-      const explicitCif = num(raw.cifDubaiUSDPerMT ?? raw.cifUSDPerMT ?? raw.cifDubai);
-      if (explicitCif !== null) {
-        return {
-          amount: explicitCif,
-          currency: 'USD',
-          unit: 'MT',
-          basis: BASIS.CIF_DUBAI,
-          label: 'CIF Dubai',
-          source: 'stock'
-        };
-      }
-
-      return null;
-    }
-
-    return null;
+    if (product.priceBasis !== currentBasis || product.price == null) return null;
+    if (currentBasis !== BASIS.DUBAI_STOCK && currentPacking === PACKING.CUSTOM_NONWOVEN && !/nonwoven/i.test(product.packaging)) return null;
+    return {amount:product.price, currency:product.currency, unit:product.priceUnit, basis:product.priceBasis,
+      label:currentBasis === BASIS.DUBAI_STOCK ? 'Dubai stock' : currentBasis === BASIS.CIF_DUBAI ? 'CIF Dubai' : currentBasis === BASIS.BOOKING_UNSPECIFIED ? 'Booking • basis unconfirmed' : 'FOB origin', source:'stock'};
   }
 
   function formatNumber(v, decimals = 2) {
@@ -482,7 +345,7 @@
       return {
         main: 'Quote',
         sub: currentBasis === BASIS.FOB_ORIGIN
-          ? 'No current FOB observation'
+          ? 'No applicable FOB observation'
           : currentBasis === BASIS.CIF_DUBAI
             ? 'No explicit CIF data'
             : 'Price on request'
@@ -493,19 +356,21 @@
       const pkg = product.packageKg ? `${formatNumber(product.packageKg, 0)}kg` : 'package';
       const perKg = product.packageKg ? p.amount / product.packageKg : null;
       return {
-        main: `AED ${formatNumber(p.amount)}`,
-        sub: `${pkg}${perKg !== null ? ` • AED ${formatNumber(perKg, 2)}/kg` : ''}`
+        main: `${product.priceStatus === 'RECONFIRM' ? 'Last listed: ' : ''}AED ${formatNumber(p.amount)}`,
+        sub: `${pkg}${perKg !== null ? ` • AED ${formatNumber(perKg, 2)}/kg` : ''}${product.priceStatus === 'RECONFIRM' ? ' • Reconfirm' : ''}`
       };
     }
 
     const basisLabel = p.label || String(p.basis || '').replace(/_/g, ' ');
     return {
-      main: `${p.currency} ${formatNumber(p.amount)}`,
-      sub: `${p.unit || 'MT'} • ${basisLabel}`
+      main: `${product.priceStatus === 'RECONFIRM' ? 'Last listed: ' : ''}${p.currency} ${formatNumber(p.amount)}`,
+      sub: `${p.unit || 'MT'} • ${basisLabel}${product.observation ? ' • ' + product.observation.quoteDate + ' • Indicative; crop/packing unconfirmed' : product.priceStatus === 'RECONFIRM' ? ' • Reconfirm' : ''}`
     };
   }
 
   function stockDisplay(product) {
+    if (product.observation) return 'Supplier observation • quantity on request';
+    if (product.availability === 'UNKNOWN') return 'Availability on request';
     if (product.availability === 'BOOKING') return 'Booking';
 
     if (product.stockMT !== null) {
@@ -534,7 +399,7 @@
 
   function whatsappUrl(product) {
     const p = product.name;
-    const text = `Hi Grains Hub Trade Desk - I want a quote for ${p}`;
+    const text = `Hi Grains Hub Trade Desk - I want a quote for ${p}, ${product.origin}, ${product.packaging}, ${currentBasis.replace(/_/g,' ')}`;
     return `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(text)}`;
   }
 
@@ -577,10 +442,11 @@
           <button type="button" class="pulse-commercial-btn" data-pulse-basis="DUBAI_STOCK">DUBAI STOCK</button>
           <button type="button" class="pulse-commercial-btn" data-pulse-basis="FOB_ORIGIN">FOB ORIGIN</button>
           <button type="button" class="pulse-commercial-btn" data-pulse-basis="CIF_DUBAI">CIF DUBAI</button>
+          <button type="button" class="pulse-commercial-btn" data-pulse-basis="BOOKING_UNSPECIFIED">BOOKING / BASIS TBC</button>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
           <strong style="font-size:11px;letter-spacing:.08em;color:#765a2d">PACKING</strong>
-          <button type="button" class="pulse-commercial-btn" data-pulse-packing="STANDARD_PP">STANDARD PP</button>
+          <button type="button" class="pulse-commercial-btn" data-pulse-packing="STANDARD_PP">AS QUOTED</button>
           <button type="button" class="pulse-commercial-btn" data-pulse-packing="CUSTOM_NONWOVEN">CUSTOM NONWOVEN</button>
         </div>
         <span id="pulseCommercialNote" style="font-size:12px;color:#777"></span>
@@ -652,22 +518,26 @@
     if (!note) return;
 
     if (currentBasis === BASIS.DUBAI_STOCK) {
-      note.textContent = 'Uses the stock record price exactly; no freight is added.';
+      note.textContent = 'Dubai stock references only. Reconfirm price and quantity before order.';
     } else if (currentBasis === BASIS.FOB_ORIGIN) {
-      note.textContent = 'Uses an exact FOB observation when available. Freight is excluded.';
+      note.textContent = 'Dated FOB observations are indicative and separate from stock. Freight excluded.';
+    } else if (currentBasis === BASIS.BOOKING_UNSPECIFIED) {
+      note.textContent = 'Booking references with unconfirmed Incoterms. Do not treat them as FOB or CIF.';
     } else {
-      note.textContent = 'Shows explicit CIF Dubai only. No automatic freight uplift.';
+      note.textContent = 'Last listed explicit CIF Dubai only. Reconfirm; no automatic freight uplift.';
     }
 
     if (currentPacking === PACKING.CUSTOM_NONWOVEN) {
-      note.textContent += ' Packing premium is used only when explicitly configured.';
+      note.textContent += ' Custom nonwoven price requires an explicit matching packing quote.';
     }
   }
 
   function applyFiltersAndRender() {
     const q = currentSearch.trim().toLowerCase();
 
-    filteredData = pulseData.filter(item => {
+    const basisRows = currentBasis === BASIS.FOB_ORIGIN ? [...observationRows, ...pulseData.filter(x => x.priceBasis === BASIS.FOB_ORIGIN)] : pulseData.filter(x => x.priceBasis === currentBasis);
+    filteredData = basisRows.filter(item => {
+      if (currentPacking === PACKING.CUSTOM_NONWOVEN && currentBasis !== BASIS.DUBAI_STOCK && (item.observation || !/nonwoven/i.test(item.packaging))) return false;
       const originOk = currentFilter === 'all' ||
         currentFilter === 'booking'
           ? (currentFilter === 'booking' ? item.availability === 'BOOKING' : true)
@@ -741,7 +611,7 @@
 
           <div class="price-details">
             <span class="trend ${trend.cls}">${trend.arrow} ${esc(trend.text)}</span>
-            <span style="font-size:13px;color:#666">${item.availability === 'BOOKING' ? '📋 Booking' : '✅ In Stock'}</span>
+            <span style="font-size:13px;color:#666">${item.observation ? 'Indicative FOB' : item.availability === 'BOOKING' ? '📋 Booking' : item.availability === 'IN_STOCK' ? '✅ In Stock' : 'Availability on request'}</span>
           </div>
 
           <div class="stock-info">
@@ -831,7 +701,7 @@
 
     const inStock = pulseData.filter(p => p.availability === 'IN_STOCK').length;
     const bookings = pulseData.filter(p => p.availability === 'BOOKING').length;
-    const fobMatches = pulseData.reduce((count, p) => count + (findExactQuote(p) ? 1 : 0), 0);
+    const fobMatches = observationRows.length;
 
     if (total) total.textContent = pulseData.length.toLocaleString('en-US');
     if (ready) ready.textContent = inStock.toLocaleString('en-US');
@@ -841,17 +711,20 @@
     const labels = {
       [BASIS.DUBAI_STOCK]: 'Dubai Stock',
       [BASIS.FOB_ORIGIN]: 'FOB Origin',
-      [BASIS.CIF_DUBAI]: 'CIF Dubai'
+      [BASIS.CIF_DUBAI]: 'CIF Dubai',
+      [BASIS.BOOKING_UNSPECIFIED]: 'Booking / basis TBC'
     };
     if (view) view.textContent = labels[currentBasis] || currentBasis;
 
     if (signal) {
       if (currentBasis === BASIS.DUBAI_STOCK) {
-        signal.innerHTML = '<strong>Dubai Stock:</strong> showing the commercial stock record as stored. No freight is added to an existing CIF price.';
+        signal.innerHTML = '<strong>Dubai Stock:</strong> Last listed Dubai stock prices are references until reconfirmed. Contact the desk for availability.';
       } else if (currentBasis === BASIS.FOB_ORIGIN) {
-        signal.innerHTML = `<strong>FOB Origin:</strong> ${fobMatches} current line${fobMatches === 1 ? '' : 's'} have an exact FOB observation matched by origin, variety, processing and crop compatibility. Freight is excluded.`;
+        signal.innerHTML = `<strong>FOB Origin:</strong> ${fobMatches} dated supplier observations. Crop and packing are not confirmed; freight is excluded. Older commercial FOB lines are labelled last listed.`;
+      } else if (currentBasis === BASIS.BOOKING_UNSPECIFIED) {
+        signal.innerHTML = '<strong>Booking references:</strong> commercial basis unconfirmed. Request terms before comparing.';
       } else {
-        signal.innerHTML = '<strong>CIF Dubai:</strong> showing explicit CIF data only. Pulse does not manufacture CIF by adding a freight assumption.';
+        signal.innerHTML = '<strong>CIF Dubai:</strong> showing last listed explicit CIF prices only. Reconfirm before order; no freight uplift.';
       }
     }
   }
@@ -871,7 +744,7 @@
 
   const newsFeed = [
     'Pulse separates Dubai Stock, FOB Origin and CIF Dubai pricing.',
-    'Exact product identity is required before an FOB market quote is matched.',
+    'FOB observations are separate from commercial listings; crop and packing must be confirmed.',
     'Existing CIF prices are displayed as stored — freight is not added again.',
     'FOB observations exclude freight to Dubai.',
     'No random market movement is generated when no dated trend is supplied.'
@@ -887,15 +760,15 @@
   function updateLastUpdated() {
     const el = document.getElementById('last-updated');
     if (!el) return;
-    const now = new Date();
+    const latest = observationRows.map(x => x.observation.quoteDate).filter(Boolean).sort().at(-1);
+    if (!latest) { el.textContent = 'No dated supplier observation'; return; }
+    const now = new Date(latest + 'T12:00:00Z');
     el.textContent = now.toLocaleString('en-GB', {
       timeZone: 'Asia/Dubai',
       year: 'numeric',
       month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    }) + ' GST';
+      day: 'numeric'
+    });
   }
 
   function initSorting() {
@@ -963,13 +836,14 @@
 
     try {
       if (!window.GrainsHubData || typeof window.GrainsHubData.ready !== 'function') {
-        throw new Error('GrainsHubData v4.1 is not available.');
+        throw new Error('GrainsHubData v4.2 is not available.');
       }
 
       if (tbody) {
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:30px;color:#a07c3b">⏳ Loading Trade Desk data...</td></tr>';
       }
 
+      await window.GrainsHubData.load(true);
       const ready = await window.GrainsHubData.ready();
       const products = Array.isArray(ready.products) ? ready.products : [];
 
@@ -980,7 +854,8 @@
         This deliberately avoids inheriting ambiguous legacy processing
         labels from older Pulse builds.
       */
-      pulseData = products.map(p => normalizeStock(p.raw || p));
+      pulseData = products.map((p,i) => normalizeStock(p.raw || p,i));
+      observationRows = (ready.quotes || []).filter(q => q.basis === BASIS.FOB_ORIGIN && q.priceUSDPerMT != null).map(q => ({id:q.id, name:q.variety + ' ' + (q.processing === 'White Sella' ? 'Creamy Sella' : q.processing), origin:q.origin, variety:q.variety, processing:q.processing, crop:q.crop, packaging:q.packing || 'Packing not confirmed', port:q.port, price:q.priceUSDPerMT, priceBasis:q.basis, priceUnit:'MT', currency:'USD', availability:'BOOKING', supplier:q.supplier, badge:'Supplier observation', trendChange:null, observation:q}));
 
       applyFiltersAndRender();
       updateLastUpdated();
@@ -1008,6 +883,7 @@
       currentBasis = basis;
       applyFiltersAndRender();
       updateBasisUI();
+      renderTradeDesk();
     },
     setPacking: packing => {
       if (!Object.values(PACKING).includes(packing)) return;
