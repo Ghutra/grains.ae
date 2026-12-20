@@ -1,5 +1,5 @@
 /* ============================================================
-   GRAINS HUB SHOP v3.1
+   GRAINS HUB SHOP v3.1.1
    LADY STARK — Canonical Data Layer Edition
 
    PURPOSE
@@ -247,6 +247,7 @@
      ============================================================ */
 
   function stockText(product) {
+    if (product.availability === 'UNKNOWN') return 'Availability on request';
 
     if (product.availability === 'BOOKING') {
 
@@ -385,7 +386,7 @@
     if (!grid) {
 
       console.error(
-        '[Shop 3.1] #productGrid not found.'
+        '[Shop 3.1.1] #productGrid not found.'
       );
 
       return;
@@ -426,7 +427,7 @@
 
 
       console.log(
-        '[Shop 3.1] Loading canonical stock data...'
+        '[Shop 3.1.1] Loading canonical stock data...'
       );
 
 
@@ -452,7 +453,7 @@
 
 
       console.log(
-        `[Shop 3.1] Loaded ${allListings.length} products from stock.json`
+        `[Shop 3.1.1] Loaded ${allListings.length} products from stock.json`
       );
 
 
@@ -468,7 +469,7 @@
     } catch (error) {
 
       console.error(
-        '[Shop 3.1] Load error:',
+        '[Shop 3.1.1] Load error:',
         error
       );
 
@@ -714,7 +715,7 @@
 
             <span
               class="${
-                booking
+                (booking || product.availability === 'UNKNOWN')
                   ? 'booking'
                   : 'in-stock'
               }"
@@ -868,7 +869,7 @@
 
 
     console.log(
-      `[Shop 3.1] Filters → ` +
+      `[Shop 3.1.1] Filters → ` +
       `origin="${origin}" ` +
       `tier="${tier}" ` +
       `type="${type}" ` +
@@ -899,7 +900,7 @@
 
 
     element.textContent =
-      `${count} product${count !== 1 ? 's' : ''} available`;
+      `${count} catalogue listing${count !== 1 ? 's' : ''}`;
 
   }
 
@@ -1004,7 +1005,7 @@
     } catch (error) {
 
       console.warn(
-        '[Shop 3.1] Could not expose allListings:',
+        '[Shop 3.1.1] Could not expose allListings:',
         error
       );
 
@@ -1020,7 +1021,7 @@
   function init() {
 
     console.log(
-      '[Shop 3.1] Initializing Shop...'
+      '[Shop 3.1.1] Initializing Shop...'
     );
 
 
