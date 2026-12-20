@@ -11,7 +11,10 @@
     "priceBasis": "DUBAI_STOCK",
     "currency": "AED",
     "priceUnit": "PACKAGE",
-    "availability": "IN_STOCK"
+    "availability": "IN_STOCK",
+    "priceStatus": "RECONFIRM",
+    "availabilityStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1121 Sella Basmati Rice",
@@ -25,7 +28,10 @@
     "priceBasis": "DUBAI_STOCK",
     "currency": "AED",
     "priceUnit": "PACKAGE",
-    "availability": "IN_STOCK"
+    "availability": "IN_STOCK",
+    "priceStatus": "RECONFIRM",
+    "availabilityStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1121 Sella Basmati Rice",
@@ -39,7 +45,10 @@
     "priceBasis": "DUBAI_STOCK",
     "currency": "AED",
     "priceUnit": "PACKAGE",
-    "availability": "IN_STOCK"
+    "availability": "IN_STOCK",
+    "priceStatus": "RECONFIRM",
+    "availabilityStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Golden Sella Basmati Rice",
@@ -53,7 +62,10 @@
     "priceBasis": "DUBAI_STOCK",
     "currency": "AED",
     "priceUnit": "PACKAGE",
-    "availability": "IN_STOCK"
+    "availability": "IN_STOCK",
+    "priceStatus": "RECONFIRM",
+    "availabilityStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Sona Massori",
@@ -67,7 +79,10 @@
     "priceBasis": "DUBAI_STOCK",
     "currency": "AED",
     "priceUnit": "PACKAGE",
-    "availability": "IN_STOCK"
+    "availability": "IN_STOCK",
+    "priceStatus": "RECONFIRM",
+    "availabilityStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Irri 6 White Rice Broken 5%",
@@ -81,7 +96,10 @@
     "priceBasis": "DUBAI_STOCK",
     "currency": "AED",
     "priceUnit": "PACKAGE",
-    "availability": "IN_STOCK"
+    "availability": "IN_STOCK",
+    "priceStatus": "RECONFIRM",
+    "availabilityStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Irri 6 White Rice Broken 100%",
@@ -95,7 +113,10 @@
     "priceBasis": "DUBAI_STOCK",
     "currency": "AED",
     "priceUnit": "PACKAGE",
-    "availability": "IN_STOCK"
+    "availability": "IN_STOCK",
+    "priceStatus": "RECONFIRM",
+    "availabilityStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1509 Creamy Sella Rice",
@@ -109,7 +130,9 @@
     "priceBasis": "FOB_ORIGIN",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Irri 6 White Rice Broken 5%",
@@ -123,7 +146,9 @@
     "priceBasis": "FOB_ORIGIN",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Irri 6 White Rice Broken 100%",
@@ -137,7 +162,9 @@
     "priceBasis": "FOB_ORIGIN",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1121 Steam Basmati Rice",
@@ -151,7 +178,10 @@
     "priceBasis": "DUBAI_STOCK",
     "currency": "AED",
     "priceUnit": "PACKAGE",
-    "availability": "IN_STOCK"
+    "availability": "IN_STOCK",
+    "priceStatus": "RECONFIRM",
+    "availabilityStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Thailand White Rice",
@@ -165,7 +195,9 @@
     "priceBasis": "BOOKING_UNSPECIFIED",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "C9 (Irri 9) White Rice",
@@ -179,7 +211,9 @@
     "priceBasis": "BOOKING_UNSPECIFIED",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "386 (Lal) White Rice",
@@ -193,7 +227,9 @@
     "priceBasis": "BOOKING_UNSPECIFIED",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1121 White Rice",
@@ -207,7 +243,9 @@
     "priceBasis": "BOOKING_UNSPECIFIED",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1121 Steam Rice",
@@ -221,7 +259,9 @@
     "priceBasis": "BOOKING_UNSPECIFIED",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1121 Sella Rice",
@@ -235,7 +275,9 @@
     "priceBasis": "BOOKING_UNSPECIFIED",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1509 Sella Rice",
@@ -249,7 +291,9 @@
     "priceBasis": "BOOKING_UNSPECIFIED",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1121 Sella Rice",
@@ -263,7 +307,9 @@
     "priceBasis": "BOOKING_UNSPECIFIED",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Pr 11 White Rice",
@@ -277,7 +323,9 @@
     "priceBasis": "BOOKING_UNSPECIFIED",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Pr 11 Steam Rice",
@@ -291,7 +339,9 @@
     "priceBasis": "BOOKING_UNSPECIFIED",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Sona Massori White Rice",
@@ -305,7 +355,9 @@
     "priceBasis": "BOOKING_UNSPECIFIED",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1121 Raw/White Basmati Rice",
@@ -319,7 +371,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1121 Steam Basmati Rice",
@@ -333,7 +387,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1121 Creamy Sella Basmati Rice",
@@ -347,7 +403,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1121 Golden Sella Basmati Rice",
@@ -361,7 +419,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1718 Raw/White Basmati Rice",
@@ -375,7 +435,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1718 Steam Basmati Rice",
@@ -389,7 +451,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1718 Creamy Sella Basmati Rice",
@@ -403,7 +467,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1718 Golden Sella Basmati Rice",
@@ -417,7 +483,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1509 Steam Rice",
@@ -431,7 +499,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1509 Creamy Sella Rice",
@@ -445,7 +515,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1509 Golden Sella Rice",
@@ -459,7 +531,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1509 Raw/White Rice",
@@ -473,7 +547,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1509 Creamy Sella Rice (2026 Crop)",
@@ -487,7 +563,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1509 Lemon Sella Rice (2026 Crop)",
@@ -501,7 +579,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1509 Golden Sella Rice (2026 Crop)",
@@ -515,7 +595,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1847 Steam Rice",
@@ -529,7 +611,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1847 Creamy Sella Rice",
@@ -543,7 +627,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1847 Golden Sella Rice",
@@ -557,7 +643,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "1401 Steam Rice",
@@ -571,7 +659,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Pusa Raw/White Rice",
@@ -585,7 +675,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Pusa Steam Rice",
@@ -599,7 +691,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Pusa Creamy Sella Rice",
@@ -613,7 +707,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Pusa Golden Sella Rice",
@@ -627,7 +723,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Sugandha Steam Rice",
@@ -641,7 +739,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Sugandha Creamy Sella Rice",
@@ -655,7 +755,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Sugandha Golden Sella Rice",
@@ -669,7 +771,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Taj Creamy Sella Rice",
@@ -683,7 +787,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Taj Golden Sella Rice",
@@ -697,7 +803,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Sharbati Creamy Sella Rice",
@@ -711,7 +819,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "Sharbati Golden Sella Rice",
@@ -725,7 +835,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "RH10 Steam Rice",
@@ -739,7 +851,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "RH10 Creamy Sella Rice",
@@ -753,7 +867,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "RH10 Golden Sella Rice",
@@ -767,7 +883,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "PR11 White Rice",
@@ -781,7 +899,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "PR11 Steam Rice",
@@ -795,7 +915,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "PR11 Creamy Sella Rice",
@@ -809,7 +931,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "PR11 Golden Sella Rice",
@@ -823,7 +947,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "PR106 White Rice",
@@ -837,7 +963,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "PR106 Steam Rice",
@@ -851,7 +979,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "PR106 Creamy Sella Rice",
@@ -865,7 +995,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "PR106 Golden Sella Rice",
@@ -879,7 +1011,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "PR47 White Rice",
@@ -893,7 +1027,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "PR47 Steam Rice",
@@ -907,7 +1043,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "PR47 Creamy Sella Rice",
@@ -921,7 +1059,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "PR47 Golden Sella Rice",
@@ -935,7 +1075,9 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   },
   {
     "name": "PR26 White Rice",
@@ -949,6 +1091,8 @@
     "priceBasis": "CIF_DUBAI",
     "currency": "USD",
     "priceUnit": "MT",
-    "availability": "BOOKING"
+    "availability": "BOOKING",
+    "priceStatus": "RECONFIRM",
+    "priceAsOf": null
   }
 ]
