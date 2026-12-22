@@ -653,6 +653,8 @@
     @media (max-width: 350px) {
       .gh-roadshow__products { grid-template-columns: minmax(0,1fr); }
     }
+  <link rel="stylesheet" href="/assets/css/home-hero.css?v=8.7">
+<script src="/assets/js/home-hero.js?v=8.7" defer></script>
   </style>
 </head>
 <body>
@@ -705,24 +707,60 @@
   <!-- ============================================================
      HERO - Next Level
   ============================================================ -->
-  <section class="hero-home">
-    <img src="/grains-logo.png" alt="Grains Hub Logo" />
-    <h1>Grains Hub</h1>
-    <p>Built with restraint. Trusted across borders.</p>
+ <!-- GRAINS HUB HERO v8.7 — Beyond Borders -->
+
+<section class="hero-home gh-hero" id="gh-home-hero" aria-labelledby="gh-hero-title">
+  <div class="gh-hero-photos" aria-hidden="true">
+    <div class="gh-hero-slide is-active" data-caption="Warsaw, Poland · November 2026">
+      <img src="/assets/img/roadshow/roadshow_poland_group.webp" alt=""
+           width="2048" height="1148" fetchpriority="high" loading="eager" decoding="async">
+    </div>
+    <div class="gh-hero-slide" data-caption="Budapest, Hungary · November 2026">
+      <img src="/assets/img/roadshow/roadshow_hungary_group.webp" alt=""
+           width="1406" height="626" decoding="async">
+    </div>
+  </div>
+
+  <div class="gh-hero-content">
+    <a class="gh-hero-brand" href="/" aria-label="Grains Hub home">
+      <img src="/grains-logo.png" alt="Grains Hub Logo" width="500" height="500">
+    </a>
+
+    <h1 id="gh-hero-title">Grains Hub</h1>
+    <p class="gh-hero-tagline">Built with restraint. Trusted across borders.</p>
     <p class="founder">— Shahid Bashir, Founder</p>
 
     <div class="hero-cta">
       <a href="/shop" class="btn-primary">
-        <i class="fas fa-shopping-bag"></i> Explore Market
+        <i class="fas fa-shopping-bag" aria-hidden="true"></i> Explore Market
       </a>
       <a href="/pulse/index.html" class="btn-secondary">
-        <i class="fas fa-chart-line"></i> View Market Pulse
+        <i class="fas fa-chart-line" aria-hidden="true"></i> View Market Pulse
       </a>
       <a href="https://wa.me/971585521976" class="btn-secondary" target="_blank" rel="noopener noreferrer">
-        <i class="fab fa-whatsapp"></i> WhatsApp Us
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp Us
       </a>
     </div>
-  </section>
+  </div>
+
+  <div class="gh-hero-footer">
+    <div class="gh-hero-credit">
+      <span>Dubai International Chamber · New Horizons Roadshow</span>
+      <span class="gh-hero-caption">Warsaw, Poland · November 2026</span>
+    </div>
+    <div class="gh-hero-controls" hidden role="group" aria-label="Roadshow photographs">
+      <button type="button" class="gh-hero-dot is-active" data-slide="0"
+              aria-label="Show Warsaw photo" aria-pressed="true"></button>
+      <button type="button" class="gh-hero-dot" data-slide="1"
+              aria-label="Show Budapest photo" aria-pressed="false"></button>
+      <button type="button" class="gh-hero-pause" aria-label="Pause slideshow">
+        <span aria-hidden="true">Ⅱ</span>
+      </button>
+    </div>
+  </div>
+</section>
+<!-- END GRAINS HUB HERO v8.7 -->
+
 
   <!-- ============================================================
      TRUST BAR
